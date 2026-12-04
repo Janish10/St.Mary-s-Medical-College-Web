@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- 1. Central Portal Home -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/st-marys-campus-aerial-top-view.jpg</image:loc>
+      <image:title>St. Mary's Hospital and Medical College Aerial Top View</image:title>
+      <image:caption>Aerial top view of St. Mary's Hospital and Medical College campus at Chinthamani, Puliangudi</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/st-marys-campus-aerial-side-view.jpg</image:loc>
+      <image:title>St. Mary's Scan Centre and Campus Elevated Side View</image:title>
+      <image:caption>Elevated side view of St. Mary's Scan Centre and academic college blocks</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/st-marys-campus-hospital-facade.jpg</image:loc>
+      <image:title>St. Mary's Teaching Hospital Main Aerial Facade</image:title>
+      <image:caption>Front aerial facade of St. Mary's Hospital teaching block</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/st-marys-logo.jpg</image:loc>
+      <image:title>St. Mary's Medical College Official Crest</image:title>
+      <image:caption>Premier health sciences educational portal at Chinthamani, Puliangudi</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 2. St. Mary's Institute of Nursing (Dedicated Home) -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/nursing</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/nursing-campus-building-wide.jpg</image:loc>
+      <image:title>St. Mary's Institute of Nursing Campus Building Puliangudi</image:title>
+      <image:caption>Modern 5-story institutional campus building of St. Mary's Institute of Nursing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/nursing-logo.png</image:loc>
+      <image:title>St. Mary's Institute of Nursing Official Seal</image:title>
+      <image:caption>Approved by Government of Tamil Nadu, INC New Delhi, TNC Chennai, TN Dr. MGR Medical University</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 3. Nursing About College -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/nursing/about</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/principal-nursing.jpg</image:loc>
+      <image:title>Dr. Shermila Jones - Principal St. Mary's Institute of Nursing</image:title>
+      <image:caption>Principal's Desk and Academic Leadership Directorate</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 4. Nursing Academics & Degree Programs -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/nursing/academics</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- 5. Nursing Admissions 2026 -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/nursing/admissions</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- 6. Nursing Statutory Committees -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/nursing/committees</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- 7. Nursing Photo Gallery (With Google Image Extensions) -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/nursing/gallery</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-modular-operation-theatre-c-arm-surgical-suite.jpg</image:loc>
+      <image:title>Modular Operation Theatre and C-Arm Surgical Suite</image:title>
+      <image:caption>Stainless-steel laminar airflow modular operation theatre for surgical clinical posting</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-foundation-practical-simulation-lab.jpg</image:loc>
+      <image:title>Nursing Foundation Practical Simulation Lab</image:title>
+      <image:caption>Patient simulation beds and anatomical mannequins at St. Mary's Institute of Nursing</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-obstetrics-and-gynaecology-nursing-lab.jpg</image:loc>
+      <image:title>Obstetrics and Gynaecology OBG Nursing Lab</image:title>
+      <image:caption>Maternal delivery suites and newborn resuscitation units</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-central-medical-library-reading-hall.jpg</image:loc>
+      <image:title>Central Medical Library and Silent Study Hall</image:title>
+      <image:caption>Comprehensive medical book stacks and reading tables</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-smart-digital-classroom-lecture-hall.jpg</image:loc>
+      <image:title>Smart Digital Audiovisual Classroom</image:title>
+      <image:caption>Interactive smart board and tiered multimedia lecture hall</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/nursing-slide-ceremony.jpg</image:loc>
+      <image:title>Florence Nightingale Lamp Lighting Ceremony</image:title>
+      <image:caption>Student nurses solemn pledge taking ceremony</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-anti-drug-awareness-public-rally.jpg</image:loc>
+      <image:title>Community Anti-Drug Awareness Public Rally</image:title>
+      <image:caption>B.Sc Nursing students and faculty leading community health and drug abuse prevention awareness march</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-principal-faculty-ceremonial-kuthuvilakku-lighting.jpg</image:loc>
+      <image:title>Inaugural Ceremonial Kuthuvilakku Lamp Lighting</image:title>
+      <image:caption>College Principal and trustees inaugurating academic celebrations with traditional lamp lighting</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-lamp-lighting-prayer-assembly-ceremony.jpg</image:loc>
+      <image:title>Nursing Lamp Lighting &amp; Prayer Assembly</image:title>
+      <image:caption>Student nurses gathered in prayer for the traditional lamp lighting ceremony</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-christmas-carol-festive-choir.jpg</image:loc>
+      <image:title>Christmas Carol Celebration &amp; Student Choir</image:title>
+      <image:caption>Students singing hymns and carols during college Christmas festive program</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-christmas-celebration-student-singing.jpg</image:loc>
+      <image:title>Campus Christmas &amp; New Year Festive Gathering</image:title>
+      <image:caption>Festive cultural gathering with holiday songs and blessings</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-onam-festival-traditional-folk-dance.jpg</image:loc>
+      <image:title>Onam Festival Celebrations &amp; Folk Dance</image:title>
+      <image:caption>Traditional Kerala Kasavu saree attire and Kaikottikali dance around Pookalam floral carpet</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-patriotic-independence-day-human-pyramid.jpg</image:loc>
+      <image:title>Independence Day Patriotic Human Pyramid</image:title>
+      <image:caption>Student unity demonstration and Tricolor flag hoisting on Independence Day</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-freshers-welcome-cultural-dance-gala.jpg</image:loc>
+      <image:title>Freshers Welcome Day Cultural Dance Gala</image:title>
+      <image:caption>Senior batch welcoming new nursing students with classical and contemporary dance performances</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://stmarysmedicalcollege.edu/gallery/nursing/st-marys-nursing-freshers-day-traditional-dance-performance.jpg</image:loc>
+      <image:title>Freshers Day Traditional Saree Dance</image:title>
+      <image:caption>Students performing traditional celebratory group dance during orientation week</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 8. Nursing Contact & Admissions Desk -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/nursing/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- 9. St. Mary's Institute of Pharmacy -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/pharmacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- 10. St. Mary's Institute of Health Sciences -->
+  <url>
+    <loc>https://stmarysmedicalcollege.edu/colleges/allied-health</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+</urlset>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#FFFDF5" stroke="#B45309" stroke-width="4"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#1E3A8A" stroke-width="2"/>
+  <!-- Tamil Nadu Gopuram Emblem -->
+  <path d="M56 20 L60 15 L64 20 V26 H56 V20 Z" fill="#B45309"/>
+  <path d="M50 26 H70 L73 35 H47 L50 26 Z" fill="#D97706"/>
+  <path d="M44 35 H76 L79 46 H41 L44 35 Z" fill="#B45309"/>
+  <path d="M39 46 H81 L84 62 H36 L39 46 Z" fill="#92400E"/>
+  <rect x="52" y="62" width="16" height="16" fill="#1E3A8A"/>
+  <rect x="34" y="62" width="18" height="16" fill="#D97706"/>
+  <rect x="68" y="62" width="18" height="16" fill="#D97706"/>
+  <rect x="28" y="81" width="64" height="15" rx="7.5" fill="#1E3A8A"/>
+  <text x="60" y="91.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" letter-spacing="0.8">GOVT OF TN</text>
+</svg>

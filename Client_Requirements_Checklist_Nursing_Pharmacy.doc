@@ -1,0 +1,149 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Client Requirements Checklist - Nursing & Pharmacy</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+@page Section1 {
+  size: 8.27in 11.69in; /* A4 */
+  margin: 0.8in 0.8in 0.8in 0.8in;
+  mso-header-margin: 0.5in;
+  mso-footer-margin: 0.5in;
+  mso-paper-source: 0;
+}
+div.Section1 { page: Section1; }
+body {
+  font-family: 'Calibri', 'Arial', sans-serif;
+  font-size: 11pt;
+  line-height: 1.35;
+  color: #111827;
+}
+h1 {
+  font-size: 18pt;
+  color: #064e3b;
+  font-weight: bold;
+  border-bottom: 2px solid #059669;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+.subtitle {
+  font-size: 10.5pt;
+  color: #4b5563;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 12.5pt;
+  color: #1e3a5f;
+  font-weight: bold;
+  background-color: #f1f5f9;
+  padding: 5px 8px;
+  border-left: 4px solid #0284c7;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+ul {
+  list-style: none;
+  padding-left: 0px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+li {
+  padding: 3px 0px;
+  font-size: 10.5pt;
+}
+.chk {
+  font-family: 'Lucida Console', 'Courier New', monospace;
+  font-weight: bold;
+  color: #374151;
+  margin-right: 6px;
+}
+</style>
+</head>
+<body>
+<div class="Section1">
+
+<h1>ST. MARY'S MEDICAL COLLEGE – CLIENT REQUIREMENTS CHECKLIST</h1>
+<div class="subtitle">Quick Data Collection Document for Nursing & Pharmacy College Website (Parent & Student Focused)</div>
+
+<h2>1. STATUTORY APPROVALS & AFFILIATIONS</h2>
+<ul>
+  <li><span class="chk">[  ]</span> <b>Indian Nursing Council (INC, New Delhi)</b> – Approval code & validity year</li>
+  <li><span class="chk">[  ]</span> <b>Tamil Nadu Nurses and Midwives Council (TNC)</b> – Official registration letter</li>
+  <li><span class="chk">[  ]</span> <b>Pharmacy Council of India (PCI, New Delhi)</b> – Institution approval order</li>
+  <li><span class="chk">[  ]</span> <b>AICTE & Tamil Nadu Government Order (G.O.)</b> – Government recognition copy</li>
+  <li><span class="chk">[  ]</span> <b>The Tamil Nadu Dr. M.G.R. Medical University</b> – University affiliation letter</li>
+  <li><span class="chk">[  ]</span> <b>TNEA / Paramedical Counseling Code</b> – Official counseling intake code</li>
+</ul>
+
+<h2>2. ACADEMIC PROGRAMS & ADMISSIONS</h2>
+<ul>
+  <li><span class="chk">[  ]</span> <b>Nursing Degree List:</b> B.Sc Nursing, Post Basic B.Sc Nursing, GNM, M.Sc Nursing</li>
+  <li><span class="chk">[  ]</span> <b>Pharmacy Degree List:</b> B.Pharm, D.Pharm, Pharm.D, M.Pharm</li>
+  <li><span class="chk">[  ]</span> <b>Annual Seat Intake:</b> Exact count of sanctioned seats per degree program</li>
+  <li><span class="chk">[  ]</span> <b>Eligibility Rules:</b> 12th (+2) minimum marks percentage (PCB / PCM)</li>
+  <li><span class="chk">[  ]</span> <b>Age Criteria:</b> Minimum and maximum age limit for admission</li>
+  <li><span class="chk">[  ]</span> <b>Government Scholarships:</b> First Graduate, SC/ST, and OBC welfare concessions</li>
+  <li><span class="chk">[  ]</span> <b>Admission Prospectus:</b> Latest printable application brochure (PDF)</li>
+</ul>
+
+<h2>3. HOSPITAL CLINICAL TRAINING & ROTATIONS</h2>
+<ul>
+  <li><span class="chk">[  ]</span> <b>Primary Parent Hospital Name:</b> Tie-up multi-specialty hospital details</li>
+  <li><span class="chk">[  ]</span> <b>Bed Capacity:</b> Total operational bed strength (e.g., 500+ / 1,200+ beds)</li>
+  <li><span class="chk">[  ]</span> <b>Clinical Postings List:</b> ICU, Emergency, OT, Maternity/Labor Ward, NICU, Dialysis</li>
+  <li><span class="chk">[  ]</span> <b>Community Health Postings:</b> Rural health center and urban clinic visit details</li>
+  <li><span class="chk">[  ]</span> <b>Pharma Clinical Rounds:</b> Bedside patient pharmacotherapy & drug interaction rounds</li>
+  <li><span class="chk">[  ]</span> <b>Pharma Industrial Visit:</b> Approved medicine manufacturing plant tie-ups</li>
+</ul>
+
+<h2>4. LABORATORY & INFRASTRUCTURE PHOTOS</h2>
+<ul>
+  <li><span class="chk">[  ]</span> <b>Nursing Skill Lab:</b> Simulation mannequins and clinical training stations</li>
+  <li><span class="chk">[  ]</span> <b>Anatomy & Pre-Clinical Lab:</b> Human anatomical models and specimen charts</li>
+  <li><span class="chk">[  ]</span> <b>Maternal & Child Health Lab:</b> Infant incubator and delivery models</li>
+  <li><span class="chk">[  ]</span> <b>Community Nursing Lab:</b> Field kit and public health demo models</li>
+  <li><span class="chk">[  ]</span> <b>Pharmacy Central Lab:</b> HPLC, UV Spectrophotometer, and FTIR equipment</li>
+  <li><span class="chk">[  ]</span> <b>Machine Room & Pilot Plant:</b> Tablet punch machines, coating pans, ampoule fillers</li>
+  <li><span class="chk">[  ]</span> <b>Medicinal Herbarium Garden:</b> Real photos of botanical medicinal plant garden</li>
+  <li><span class="chk">[  ]</span> <b>Central Medical Library:</b> Book racks, reading hall, and e-journal computers</li>
+</ul>
+
+<h2>5. HOSTEL, SAFETY & TRANSPORTATION (FOR PARENTS)</h2>
+<ul>
+  <li><span class="chk">[  ]</span> <b>Hostel Accommodations:</b> Separate Girls & Boys campus hostels (2/3/4 sharing)</li>
+  <li><span class="chk">[  ]</span> <b>Hostel Mess:</b> Pure RO drinking water and South Indian vegetarian/non-veg menu</li>
+  <li><span class="chk">[  ]</span> <b>Campus Security:</b> 24/7 CCTV surveillance, biometric register, security guards</li>
+  <li><span class="chk">[  ]</span> <b>Anti-Ragging Committee:</b> Official contact persons, phone numbers, and UGC policy</li>
+  <li><span class="chk">[  ]</span> <b>College Bus Routes:</b> List of route numbers, bus stops, and town pickup points</li>
+</ul>
+
+<h2>6. PLACEMENTS & INTERNATIONAL CAREERS (FOR STUDENTS)</h2>
+<ul>
+  <li><span class="chk">[  ]</span> <b>Recruiting Hospital Partners:</b> List of top hospital chains conducting campus interviews</li>
+  <li><span class="chk">[  ]</span> <b>Overseas Nursing Guidance:</b> OET (UK), IELTS, NCLEX-RN (USA), German language coach</li>
+  <li><span class="chk">[  ]</span> <b>Pharmacy Careers:</b> Hospital Pharmacist, QC/QA Analyst, Drug Regulatory Affairs, R&D</li>
+  <li><span class="chk">[  ]</span> <b>Highest / Average Salary:</b> Package highlights for recent passing-out batch</li>
+</ul>
+
+<h2>7. LEADERSHIP & CONTACT DETAILS</h2>
+<ul>
+  <li><span class="chk">[  ]</span> <b>Principal Information:</b> Formal portrait photo, exact name, and full degrees</li>
+  <li><span class="chk">[  ]</span> <b>Principal Welcome Message:</b> 1-paragraph official welcome message for website</li>
+  <li><span class="chk">[  ]</span> <b>Founder / Chairman Details:</b> High-resolution photo and official designation</li>
+  <li><span class="chk">[  ]</span> <b>Direct Admission Numbers:</b> 2 dedicated mobile numbers for calls & WhatsApp</li>
+  <li><span class="chk">[  ]</span> <b>Official College Email:</b> Official admissions and principal email addresses</li>
+  <li><span class="chk">[  ]</span> <b>Campus Address:</b> Exact postal pin code and Google Maps location pin</li>
+</ul>
+
+</div>
+</body>
+</html>

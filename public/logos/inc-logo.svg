@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#F0F9FF" stroke="#0C2D57" stroke-width="4"/>
+  <path d="M60 18 L92 32 V58 C92 78 78 92 60 100 C42 92 28 78 28 58 V32 L60 18 Z" fill="#0C2D57"/>
+  <path d="M60 24 L86 36 V57 C86 73 74 85 60 92 C46 85 34 73 34 57 V36 L60 24 Z" fill="#FFFFFF"/>
+  <!-- Nightingale Lamp -->
+  <path d="M60 35 C63 40 64 44 60 48 C56 44 57 40 60 35 Z" fill="#EA580C"/>
+  <path d="M44 54 H72 C75 54 78 51 80 51 C78 60 71 65 60 65 C50 65 44 60 44 54 Z" fill="#0C2D57"/>
+  <path d="M44 54 C39 54 37 50 40 47 C42 45 45 48 45 52" stroke="#0C2D57" stroke-width="2.5" fill="none"/>
+  <rect x="44" y="69" width="32" height="13" rx="6.5" fill="#0284C7"/>
+  <text x="60" y="78.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="1">INC</text>
+</svg>
