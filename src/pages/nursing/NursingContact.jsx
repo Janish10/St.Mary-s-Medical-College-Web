@@ -52,13 +52,14 @@ export default function NursingContact() {
   };
 
   return (
-    <div className="w-full">
+    <div className="nursing-subpage w-full">
       
       {/* =========================================================================
           1. CONTACT HEADER & BREADCRUMB
           ========================================================================= */}
-      <section className="relative bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white py-14 sm:py-18 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <section className="relative bg-[#0A203E] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+        <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none"></div>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
         <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
           
           <nav className="flex items-center gap-2 text-xs font-semibold text-blue-200 mb-4" aria-label="Breadcrumb">
@@ -74,10 +75,10 @@ export default function NursingContact() {
               <Phone className="w-3.5 h-3.5 text-blue-200" />
               <span>Campus Location & Admissions Desk</span>
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
+            <h1 className="hero-stagger-1 text-3xl sm:text-5xl font-semibold font-serif tracking-[-0.02em] text-white leading-tight">
               Get in Touch with Institute of Nursing
             </h1>
-            <p className="text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
+            <p className="hero-stagger-2 text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
               Our academic counselors and admissions desk are available to guide you with program details, eligibility verification, hostel accommodations, and campus visit bookings.
             </p>
           </div>
@@ -92,10 +93,10 @@ export default function NursingContact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Contact Information Cards (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="scroll-reveal lg:col-span-5 space-y-6">
             
             {/* Campus Address Card */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-blue-200 shadow-sm flex items-start gap-4">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#DCE4EE] shadow-[0_8px_24px_-12px_rgba(18,22,26,0.08)] hover:shadow-md transition-shadow flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#0C2D57] flex items-center justify-center shrink-0">
                 <MapPin className="w-6 h-6" />
               </div>
@@ -120,7 +121,7 @@ export default function NursingContact() {
             </div>
 
             {/* Direct Phone & WhatsApp */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-blue-200 shadow-sm flex items-start gap-4">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#DCE4EE] shadow-[0_8px_24px_-12px_rgba(18,22,26,0.08)] hover:shadow-md transition-shadow flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#0C2D57] flex items-center justify-center shrink-0">
                 <Phone className="w-6 h-6" />
               </div>
@@ -147,7 +148,7 @@ export default function NursingContact() {
             </div>
 
             {/* Email Address */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-blue-200 shadow-sm flex items-start gap-4">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#DCE4EE] shadow-[0_8px_24px_-12px_rgba(18,22,26,0.08)] hover:shadow-md transition-shadow flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#0C2D57] flex items-center justify-center shrink-0">
                 <Mail className="w-6 h-6" />
               </div>
@@ -163,7 +164,7 @@ export default function NursingContact() {
             </div>
 
             {/* Office Working Hours */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-blue-200 shadow-sm flex items-start gap-4">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#DCE4EE] shadow-[0_8px_24px_-12px_rgba(18,22,26,0.08)] hover:shadow-md transition-shadow flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#0C2D57] flex items-center justify-center shrink-0">
                 <Clock className="w-6 h-6" />
               </div>
@@ -179,13 +180,13 @@ export default function NursingContact() {
           </div>
 
           {/* Contact Enquiry Form (7 cols) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-blue-200 shadow-md">
+          <div className="scroll-reveal lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-[#DCE4EE] shadow-[0_14px_36px_-14px_rgba(18,22,26,0.1)]" style={{ transitionDelay: '100ms' }}>
             
             <div className="mb-6">
               <span className="text-xs font-bold uppercase tracking-wider text-[#0C2D57] bg-blue-100 px-3 py-1 rounded-full">
                 Admission Enquiry Desk
               </span>
-              <h3 className="text-2xl font-bold font-display text-[#12161A] mt-2">
+              <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] mt-2">
                 Send Us a Message
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm mt-1">
@@ -222,28 +223,28 @@ export default function NursingContact() {
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label htmlFor="contact-name" className="block text-xs font-bold text-slate-700 mb-1">
                       Student / Parent Name *
                     </label>
                     <input
                       type="text"
                       required
                       placeholder="Enter full name"
-                      value={formData.name}
+                      id="contact-name" value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0C2D57] text-xs sm:text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label htmlFor="contact-phone" className="block text-xs font-bold text-slate-700 mb-1">
                       Mobile Number (WhatsApp) *
                     </label>
                     <input
                       type="tel"
                       required
                       placeholder="10-digit mobile number"
-                      value={formData.phone}
+                      id="contact-phone" value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0C2D57] text-xs sm:text-sm"
                     />
@@ -252,24 +253,24 @@ export default function NursingContact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label htmlFor="contact-email" className="block text-xs font-bold text-slate-700 mb-1">
                       Email Address
                     </label>
                     <input
                       type="email"
                       placeholder="e.g. name@example.com"
-                      value={formData.email}
+                      id="contact-email" value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0C2D57] text-xs sm:text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label htmlFor="contact-course" className="block text-xs font-bold text-slate-700 mb-1">
                       Interested Degree Program
                     </label>
                     <select
-                      value={formData.course}
+                      id="contact-course" value={formData.course}
                       onChange={(e) => setFormData({ ...formData, course: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0C2D57] text-xs sm:text-sm bg-white"
                     >
@@ -280,13 +281,13 @@ export default function NursingContact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor="contact-message" className="block text-xs font-bold text-slate-700 mb-1">
                     Your Questions / Message
                   </label>
                   <textarea
                     rows="4"
                     placeholder="Ask about admission fees, hostel facilities, counseling cutoff, or hospital postings..."
-                    value={formData.message}
+                    id="contact-message" value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0C2D57] text-xs sm:text-sm"
                   ></textarea>
@@ -294,7 +295,7 @@ export default function NursingContact() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-[#0C2D57] hover:bg-[#071D38] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-primary w-full py-3.5 rounded-full bg-[#0C2D57] hover:bg-[#071D38] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Submit Admission Enquiry</span>

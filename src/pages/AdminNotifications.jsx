@@ -257,15 +257,15 @@ export default function AdminNotifications() {
   // =========================================================================
   if (!adminUser) {
     return (
-      <div className="min-h-[82vh] bg-[#FAF7EF] py-12 px-4 sm:px-6 flex items-center justify-center">
-        <div className="w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-10 border border-[#E6DECE] shadow-xl space-y-6">
+      <div className="min-h-[82vh] bg-[#F5F8FA] py-12 px-4 sm:px-6 flex items-center justify-center">
+        <div className="w-full max-w-2xl bg-white rounded-2xl p-6 sm:p-10 border border-[#DCE5EB] shadow-[0_20px_50px_-16px_rgba(17,22,28,0.16)] space-y-6 animate-modalIn">
           <div className="flex items-center justify-between border-b border-slate-100 pb-5">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-[#0C2D57] text-white flex items-center justify-center shadow-sm">
                 <Lock className="w-6 h-6" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-extrabold font-display text-[#12161A]">
+                <h1 className="text-xl sm:text-2xl font-semibold font-serif text-[#11161C]">
                   Centralized Notification Portal
                 </h1>
                 <p className="text-xs text-slate-500 font-medium">
@@ -381,10 +381,11 @@ export default function AdminNotifications() {
     : INSTITUTION_CONFIG[adminUser.authorizedInstitution]?.label;
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-[#F5F8FA] pb-20">
       {/* Top Admin Header Banner */}
-      <section className="bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white py-10">
-        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
+      <section className="relative bg-[#0A203E] text-white py-10 overflow-hidden border-b border-white/10">
+        <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none"></div>
+        <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -396,7 +397,7 @@ export default function AdminNotifications() {
                   • Scope: {authorizedInstLabel}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold font-display tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-semibold font-serif tracking-[-0.02em]">
                 Centralized Notification Management
               </h1>
               <p className="text-xs sm:text-sm text-blue-100/90 max-w-2xl">
@@ -974,7 +975,7 @@ export default function AdminNotifications() {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Live Surface Preview (Synchronized)
                 </span>
-                <div className="p-3 rounded-xl bg-[#FAF7EF] border border-[#E6DECE] flex items-center gap-2 text-xs overflow-hidden">
+                <div className="p-3 rounded-xl bg-[#F5F8FA] border border-[#DCE5EB] flex items-center gap-2 text-xs overflow-hidden">
                   <span className="font-bold text-slate-500 shrink-0">Header Slider:</span>
                   {formState.priority === 'urgent' && (
                     <span className="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold uppercase">

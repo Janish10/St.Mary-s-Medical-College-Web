@@ -7,13 +7,14 @@ import {
 
 export default function NursingAdmissions({ onOpenAdmissionModal }) {
   return (
-    <div className="w-full">
+    <div className="nursing-subpage w-full">
       
       {/* =========================================================================
           1. ADMISSIONS HEADER & BREADCRUMB
           ========================================================================= */}
-      <section className="relative bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white py-14 sm:py-18 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <section className="relative bg-[#0A203E] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+        <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none"></div>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
         <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
           
           <nav className="flex items-center gap-2 text-xs font-semibold text-blue-200 mb-4" aria-label="Breadcrumb">
@@ -29,10 +30,10 @@ export default function NursingAdmissions({ onOpenAdmissionModal }) {
               <GraduationCap className="w-3.5 h-3.5 text-blue-200" />
               <span>Admissions Directorate 2026–27</span>
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
+            <h1 className="hero-stagger-1 text-3xl sm:text-5xl font-semibold font-serif tracking-[-0.02em] text-white leading-tight">
               Admissions & Enrollment Portal
             </h1>
-            <p className="text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
+            <p className="hero-stagger-2 text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
               Applications are invited for the 4-year B.Sc. Nursing degree program for Academic Session 2026–27. Merit-based counseling seats and management quota admissions are processed transparently under INC & University guidelines.
             </p>
           </div>
@@ -47,12 +48,12 @@ export default function NursingAdmissions({ onOpenAdmissionModal }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Eligibility Card */}
-          <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 border border-blue-200 shadow-sm space-y-6">
+          <div className="scroll-reveal lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 border border-[#DCE4EE] shadow-[0_12px_32px_-12px_rgba(18,22,26,0.08)] space-y-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0C2D57] bg-blue-100 px-3 py-1 rounded-full">
                 Admission Guidelines
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[#12161A] mt-2">
+              <h2 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] mt-2">
                 B.Sc. Nursing Eligibility Criteria
               </h2>
               <p className="text-slate-600 text-sm mt-1">
@@ -116,7 +117,7 @@ export default function NursingAdmissions({ onOpenAdmissionModal }) {
           </div>
 
           {/* Documents Checklist Sidebar */}
-          <div className="lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-blue-200 shadow-sm space-y-5">
+          <div className="scroll-reveal lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-[#DCE4EE] shadow-[0_12px_32px_-12px_rgba(18,22,26,0.08)] space-y-5" style={{ transitionDelay: '100ms' }}>
             <div className="flex items-center gap-2">
               <FileText className="w-5 h-5 text-[#0C2D57]" />
               <h3 className="font-bold font-display text-base text-[#12161A]">
@@ -178,12 +179,12 @@ export default function NursingAdmissions({ onOpenAdmissionModal }) {
           3. SCHOLARSHIPS & FINANCIAL ASSISTANCE
           ========================================================================= */}
       <section className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 pb-16">
-        <div className="bg-white rounded-3xl p-8 border border-blue-200 shadow-sm space-y-6">
+        <div className="scroll-reveal bg-white rounded-3xl p-8 border border-[#DCE4EE] shadow-[0_12px_32px_-12px_rgba(18,22,26,0.08)] space-y-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0C2D57] bg-blue-100 px-3 py-1 rounded-full">
               Financial Welfare
             </span>
-            <h3 className="text-2xl font-bold font-display text-[#12161A] mt-2">
+            <h3 className="text-2xl font-semibold font-serif text-[#11161C] mt-2">
               Government Scholarships & Institutional Concessions
             </h3>
             <p className="text-slate-600 text-sm mt-1">

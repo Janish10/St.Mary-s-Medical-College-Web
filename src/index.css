@@ -2,174 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-
-  body {
-    background-color: #FAF7EF;
-    color: #12161A;
-    margin: 0;
-    padding: 0;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Sora', 'Inter', sans-serif;
-    letter-spacing: -0.025em;
-  }
-}
-
-/* =========================================================================
-   MARQUEE / TICKER ANIMATION (Scrolling above the line like Educare)
-   ========================================================================= */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* =========================================================================
-   EDUCAARE-GRADE COLLEGE CARDS WITH ATTRACTIVE DOUBLE SHADOWS
-   ========================================================================= */
-
-/* 1. St. Mary's Institute of Nursing */
-.college-card-nursing {
-  background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  box-shadow: 
-    0 10px 25px -4px rgba(15, 23, 42, 0.08),
-    0 20px 40px -12px rgba(15, 23, 42, 0.05);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.college-card-nursing:hover {
-  transform: translateY(-6px);
-  border-color: #94A3B8;
-  box-shadow: 
-    0 20px 35px -4px rgba(15, 23, 42, 0.12),
-    0 30px 60px -12px rgba(15, 23, 42, 0.08);
-}
-
-/* 2. St. Mary's College of Pharmacy */
-.college-card-pharmacy {
-  background: #FFFFFF;
-  border: 1.5px solid rgba(34, 197, 94, 0.4);
-  box-shadow: 
-    0 10px 25px -4px rgba(34, 197, 94, 0.25),
-    0 25px 50px -12px rgba(21, 128, 61, 0.18);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.college-card-pharmacy:hover {
-  transform: translateY(-6px);
-  border-color: rgba(34, 197, 94, 0.8);
-  box-shadow: 
-    0 16px 35px -2px rgba(34, 197, 94, 0.35),
-    0 35px 70px -10px rgba(21, 128, 61, 0.25);
-}
-
-/* 3. St. Mary's College of Allied Health Sciences */
-.college-card-allied {
-  background: #FFFFFF;
-  border: 1.5px solid rgba(59, 130, 246, 0.4);
-  box-shadow: 
-    0 10px 25px -4px rgba(59, 130, 246, 0.25),
-    0 25px 50px -12px rgba(29, 78, 216, 0.18);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.college-card-allied:hover {
-  transform: translateY(-6px);
-  border-color: rgba(59, 130, 246, 0.8);
-  box-shadow: 
-    0 16px 35px -2px rgba(59, 130, 246, 0.35),
-    0 35px 70px -10px rgba(29, 78, 216, 0.25);
-}
-
-/* Clean button animations */
-.btn-primary {
-  transition: all 0.25s ease;
-}
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(18, 22, 26, 0.2);
-}
-
-/* Scroll reveal utility */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.scroll-reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* =========================================================================
-   CINEMATIC DRONE FLYOVER ANIMATION (Hero Aerial Showcase)
-   ========================================================================= */
-@keyframes droneFlyover {
-  0% {
-    transform: scale(1.0) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
-  }
-  100% {
-    transform: scale(1.02) translate3d(0.6%, 0.4%, 0);
-  }
-}
-
-.animate-drone-pan {
-  animation: droneFlyover 12s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* =========================================================================
-   SLOW VERTICAL NOTICE BOARD SCROLLING (Pauses on Hover)
-   ========================================================================= */
-@keyframes verticalMarquee {
-  0% {
-    transform: translateY(0%);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
-}
-
-.animate-vertical-scroll-slow {
-  display: flex;
-  flex-direction: column;
-  animation: verticalMarquee 34s linear infinite;
-  will-change: transform;
-}
-
-.animate-vertical-scroll-slow:hover {
-  animation-play-state: paused;
-}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalPanelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes slideProgressFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes verticalMarquee { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.animate-fadeIn { animation: fadeIn .3s ease both; }
+.animate-backdropIn { animation: backdropIn .2s ease both; }
+.animate-modalIn { animation: modalPanelIn .25s ease both; }
+.animate-dropdownIn { animation: fadeIn .2s ease both; }
+.animate-slide-progress { transform-origin: left; animation: slideProgressFill 8s linear both; }
+.animate-testimonial-progress { transform-origin: left; animation: slideProgressFill 7s linear both; }
+.animate-marquee { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.animate-vertical-scroll-slow { display: flex; flex-direction: column; animation: verticalMarquee 34s linear infinite; }
+.animate-marquee:hover, .animate-marquee:focus-within, .animate-vertical-scroll-slow:hover, .animate-vertical-scroll-slow:focus-within { animation-play-state: paused; }
+.marquee-mask { mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent); }
+.vertical-ticker-mask { mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

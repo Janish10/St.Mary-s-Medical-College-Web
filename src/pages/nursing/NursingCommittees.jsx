@@ -13,13 +13,14 @@ export default function NursingCommittees({ onOpenAdmissionModal }) {
   const filteredCommittees = nursingCommittees.filter(c => c.id === selectedCommittee);
 
   return (
-    <div className="w-full">
+    <div className="nursing-subpage w-full">
       
       {/* =========================================================================
           1. COMMITTEES HEADER & BREADCRUMB
           ========================================================================= */}
-      <section className="relative bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white py-14 sm:py-18 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <section className="relative bg-[#0A203E] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+        <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none"></div>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
         <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
           
           {/* Breadcrumb */}
@@ -36,10 +37,10 @@ export default function NursingCommittees({ onOpenAdmissionModal }) {
               <ShieldCheck className="w-3.5 h-3.5 text-blue-200" />
               <span>Campus Governance & Statutory Bodies</span>
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
+            <h1 className="hero-stagger-1 text-3xl sm:text-5xl font-semibold font-serif tracking-[-0.02em] text-white leading-tight">
               Statutory & Student Committees
             </h1>
-            <p className="text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
+            <p className="hero-stagger-2 text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
               St. Mary's Institute of Nursing fosters a disciplined, safe, inclusive, and nurturing academic ecosystem. Our statutory committees ensure zero tolerance toward ragging, comprehensive student health, residential hostel welfare, and sports excellence.
             </p>
           </div>
@@ -108,7 +109,7 @@ export default function NursingCommittees({ onOpenAdmissionModal }) {
             <div 
               key={comm.id}
               id={comm.id}
-              className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden transition-all hover:shadow-md"
+              className="animate-fadeIn bg-white rounded-3xl border border-[#DCE4EE] shadow-[0_12px_32px_-12px_rgba(18,22,26,0.08)] overflow-hidden transition-all duration-300 hover:shadow-md"
             >
               {/* Committee Banner */}
               <div className="p-6 sm:p-8 bg-gradient-to-r from-slate-50 via-white to-slate-50 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -122,7 +123,7 @@ export default function NursingCommittees({ onOpenAdmissionModal }) {
                     </span>
                   </div>
                   
-                  <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#12161A]">
+                  <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C]">
                     {comm.title}
                   </h3>
                   
@@ -185,7 +186,7 @@ export default function NursingCommittees({ onOpenAdmissionModal }) {
                                     src={photoSrc} 
                                     alt={`${member.name} passport photograph`}
                                     className="w-full h-full object-cover object-top"
-                                    loading="lazy"
+                                    loading="lazy" decoding="async"
                                   />
                                 ) : (
                                   <div className="w-full h-full flex flex-col items-center justify-center p-1 bg-slate-50/80">

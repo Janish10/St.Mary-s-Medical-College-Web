@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Phone, Mail, Building2, Send } from 'lucide-react';
 import { constituentColleges, institutionInfo } from '../data/portalData';
 
@@ -13,6 +13,19 @@ export default function AdmissionModal({ isOpen, onClose, preselectedCollege = '
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setFormData((previous) => ({ ...previous, college: preselectedCollege || 'nursing', program: '' }));
+    setIsSubmitted(false);
+  }, [isOpen, preselectedCollege]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const escape = (event) => { if (event.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -29,14 +42,14 @@ export default function AdmissionModal({ isOpen, onClose, preselectedCollege = '
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
-      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#E6DECE] my-8 text-[#12161A]">
+    <div role="dialog" aria-modal="true" aria-labelledby="admissions-dialog-title" className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-backdropIn">
+      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-[0_32px_70px_-16px_rgba(12,22,26,0.35)] overflow-hidden border border-[#DCE5EB] my-8 text-[#12161A] animate-modalIn">
         
         {/* Header */}
-        <div className="bg-[#FAF7EF] p-6 sm:p-8 relative border-b border-[#E6DECE]">
+        <div className="bg-[#F5F8FA] p-6 sm:p-8 relative border-b border-[#DCE5EB]">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 text-slate-500 hover:text-black bg-white hover:bg-slate-100 p-2 rounded-full border border-[#E6DECE] transition-colors"
+            className="absolute top-5 right-5 text-slate-500 hover:text-black bg-white hover:bg-slate-100 p-2 rounded-full border border-[#DCE5EB] transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -45,7 +58,7 @@ export default function AdmissionModal({ isOpen, onClose, preselectedCollege = '
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-2">
             Academic Session 2026 – 2027
           </div>
-          <h3 className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-[#12161A]">
+          <h3 id="admissions-dialog-title" className="text-2xl sm:text-3xl font-semibold font-serif tracking-tight text-[#11161C]">
             Admissions Enquiry
           </h3>
           <p className="text-slate-600 text-xs sm:text-sm mt-1">
@@ -73,7 +86,7 @@ export default function AdmissionModal({ isOpen, onClose, preselectedCollege = '
                 </div>
                 <button
                   onClick={handleReset}
-                  className="px-6 py-3 border border-[#E6DECE] text-slate-700 hover:bg-slate-50 rounded-full font-semibold text-sm transition-colors"
+                  className="px-6 py-3 border border-[#DCE5EB] text-slate-700 hover:bg-slate-50 rounded-full font-semibold text-sm transition-colors"
                 >
                   Close Window
                 </button>
@@ -92,10 +105,10 @@ export default function AdmissionModal({ isOpen, onClose, preselectedCollege = '
                       key={col.id}
                       type="button"
                       onClick={() => setFormData({ ...formData, college: col.id })}
-                      className={`p-3 rounded-2xl border text-left transition-all ${
+                      className={`p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                         formData.college === col.id
-                          ? 'border-[#12161A] bg-[#FAF7EF] text-[#12161A] font-bold shadow-xs'
-                          : 'border-[#E6DECE] hover:border-slate-300 bg-white text-slate-600'
+                          ? 'border-[#0C2D57] bg-[#F5F8FA] text-[#12161A] font-bold ring-2 ring-[#0C2D57]/15 shadow-sm'
+                          : 'border-[#DCE5EB] hover:border-slate-300 hover:bg-slate-50/70 bg-white text-slate-600'
                       }`}
                     >
                       <div className="text-[10px] font-bold uppercase text-emerald-700">{col.code}</div>
@@ -108,45 +121,45 @@ export default function AdmissionModal({ isOpen, onClose, preselectedCollege = '
               {/* Name & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="enquiry-name" className="block text-xs font-semibold text-slate-700 mb-1">
                     Full Name *
                   </label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Samuel George"
-                    value={formData.name}
+                    id="enquiry-name" value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6DECE] bg-[#FAF7EF]/50 text-[#12161A] text-sm focus:outline-none focus:ring-2 focus:ring-[#12161A] placeholder-slate-400"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#DCE5EB] bg-[#F5F8FA]/50 text-[#12161A] text-sm transition-all duration-200 focus:bg-white focus:outline-none focus:border-[#0C2D57] focus:ring-4 focus:ring-[#0C2D57]/10 placeholder-slate-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="enquiry-phone" className="block text-xs font-semibold text-slate-700 mb-1">
                     Mobile Number (WhatsApp) *
                   </label>
                   <input
                     type="tel"
                     required
                     placeholder="e.g. +91 98765 43210"
-                    value={formData.phone}
+                    id="enquiry-phone" value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6DECE] bg-[#FAF7EF]/50 text-[#12161A] text-sm focus:outline-none focus:ring-2 focus:ring-[#12161A] placeholder-slate-400"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#DCE5EB] bg-[#F5F8FA]/50 text-[#12161A] text-sm transition-all duration-200 focus:bg-white focus:outline-none focus:border-[#0C2D57] focus:ring-4 focus:ring-[#0C2D57]/10 placeholder-slate-400"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="enquiry-email" className="block text-xs font-semibold text-slate-700 mb-1">
                   Email Address *
                 </label>
                 <input
                   type="email"
                   required
                   placeholder="e.g. samuel@example.com"
-                  value={formData.email}
+                  id="enquiry-email" value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E6DECE] bg-[#FAF7EF]/50 text-[#12161A] text-sm focus:outline-none focus:ring-2 focus:ring-[#12161A] placeholder-slate-400"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#DCE5EB] bg-[#F5F8FA]/50 text-[#12161A] text-sm transition-all duration-200 focus:bg-white focus:outline-none focus:border-[#0C2D57] focus:ring-4 focus:ring-[#0C2D57]/10 placeholder-slate-400"
                 />
               </div>
 
@@ -154,7 +167,7 @@ export default function AdmissionModal({ isOpen, onClose, preselectedCollege = '
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 bg-[#12161A] hover:bg-black text-white font-bold rounded-full text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                  className="btn-primary w-full py-3.5 px-6 bg-[#12161A] hover:bg-black text-white font-bold rounded-full text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Submit Admission Enquiry</span>

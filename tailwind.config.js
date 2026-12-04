@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#FAF7EF',
+        canvas: '#F7F9F7',
         ink: {
           950: '#0B0E11',
           900: '#12161A',
@@ -20,9 +20,9 @@ export default {
         },
         warm: {
           50: '#FDFCF9',
-          100: '#FAF7EF',
+          100: '#F7F9F7',
           200: '#F1ECE0',
-          300: '#E6DECE',
+          300: '#D6E0D9',
           400: '#D4C8B2',
         },
         crimson: {
@@ -60,8 +60,9 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Sora', 'system-ui', 'sans-serif'],
-        urbanist: ['Urbanist', 'system-ui', 'sans-serif'],
+        display: ['Newsreader', 'Georgia', 'serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        urbanist: ['Plus Jakarta Sans', 'Urbanist', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'educaare': '0 4px 20px -2px rgba(18, 22, 26, 0.06), 0 2px 6px -1px rgba(18, 22, 26, 0.04)',

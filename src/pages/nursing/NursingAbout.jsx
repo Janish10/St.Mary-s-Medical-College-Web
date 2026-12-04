@@ -11,12 +11,13 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
   const nursingCollege = constituentColleges.find(c => c.id === 'nursing');
 
   return (
-    <div className="w-full">
+    <div className="nursing-subpage w-full">
       {/* =========================================================================
           1. ABOUT PAGE HEADER & BREADCRUMB
           ========================================================================= */}
-      <section className="relative bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white py-14 sm:py-18 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <section className="relative bg-[#0A203E] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+        <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none"></div>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
         <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
           
           {/* Breadcrumb */}
@@ -33,10 +34,10 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
               <Sparkles className="w-3.5 h-3.5 text-blue-200" />
               <span>About St. Mary's Institute of Nursing</span>
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
+            <h1 className="hero-stagger-1 text-3xl sm:text-5xl font-semibold font-serif tracking-[-0.02em] text-white leading-tight">
               Nurturing Clinical Precision & Compassionate Care
             </h1>
-            <p className="text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
+            <p className="hero-stagger-2 text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
               Established at Chinthamani, Puliangudi - 627855, St. Mary's Institute of Nursing operates under apex statutory approvals to groom globally competitive, ethically upright, and clinically proficient healthcare leaders.
             </p>
           </div>
@@ -54,7 +55,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
             <Target className="w-4 h-4 text-[#0C2D57]" />
             <span>Guiding Principles</span>
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-[#12161A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold font-serif text-[#11161C] tracking-[-0.02em]">
             Vision, Mission & Philosophy
           </h2>
           <p className="text-sm text-slate-500 mt-1">
@@ -66,7 +67,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           
           {/* Vision */}
-          <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div className="scroll-reveal bg-white rounded-2xl p-7 sm:p-8 border border-[#DCE5EB] shadow-[0_10px_28px_-14px_rgba(17,22,28,0.1)] hover:shadow-[0_20px_42px_-12px_rgba(12,45,87,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0C2D57] flex items-center justify-center shadow-xs">
@@ -76,7 +77,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
                   Institutional Goal
                 </span>
               </div>
-              <h3 className="text-2xl font-bold font-display text-[#12161A] mb-4">
+              <h3 className="text-2xl font-semibold font-serif text-[#11161C] mb-4">
                 Vision
               </h3>
               <p className="text-sm sm:text-base text-slate-500 leading-relaxed text-justify sm:text-left">
@@ -87,7 +88,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
           </div>
 
           {/* Mission */}
-          <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div className="scroll-reveal bg-white rounded-2xl p-7 sm:p-8 border border-[#DCE5EB] shadow-[0_10px_28px_-14px_rgba(17,22,28,0.1)] hover:shadow-[0_20px_42px_-12px_rgba(12,45,87,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" style={{ transitionDelay: '100ms' }}>
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0C2D57] flex items-center justify-center shadow-xs">
@@ -97,7 +98,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
                   Strategic Mission
                 </span>
               </div>
-              <h3 className="text-2xl font-bold font-display text-[#12161A] mb-4">
+              <h3 className="text-2xl font-semibold font-serif text-[#11161C] mb-4">
                 Mission
               </h3>
               <ul className="space-y-3.5 text-sm text-slate-700">
@@ -133,7 +134,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
         </div>
 
         {/* Philosophy (Full Width Comprehensive Card) */}
-        <div className="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-sm hover:shadow-md transition-all">
+        <div className="scroll-reveal bg-white rounded-2xl p-7 sm:p-10 border border-[#DCE5EB] shadow-[0_10px_28px_-14px_rgba(17,22,28,0.1)] hover:shadow-[0_20px_42px_-12px_rgba(12,45,87,0.14)] transition-all duration-300">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0C2D57] flex items-center justify-center shadow-xs shrink-0">
@@ -143,7 +144,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0C2D57] bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200/60">
                   Educational Foundation
                 </span>
-                <h3 className="text-2xl font-bold font-display text-[#12161A]">
+                <h3 className="text-2xl font-semibold font-serif text-[#11161C]">
                   Philosophy
                 </h3>
               </div>
@@ -204,14 +205,14 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
           3. PRINCIPAL'S DESK SECTION (PHOTO ON TOP - DESCRIPTION UNDERNEATH)
           ========================================================================= */}
       <section id="principal" className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 py-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-12 border border-slate-200 shadow-md">
+        <div className="scroll-reveal bg-white rounded-3xl p-6 sm:p-12 border border-[#E4DDD0] shadow-[0_14px_38px_-14px_rgba(18,22,26,0.1)]">
           
           <div className="text-center max-w-3xl mx-auto mb-8">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-[#0C2D57] text-xs font-bold uppercase tracking-wider mb-2">
               <GraduationCap className="w-4 h-4 text-[#0C2D57]" />
               <span>Academic Leadership Directorate</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-[#12161A] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold font-serif text-[#11161C] tracking-[-0.02em]">
               Principal's Desk
             </h2>
             <p className="text-sm text-slate-500 mt-1">
@@ -240,7 +241,7 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
 
             {/* Description & Message Placed Directly UNDER the Photo */}
             <div className="mt-8 max-w-3xl text-center space-y-3">
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#12161A] tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] tracking-tight">
                 Dr. Shermila Jones
               </h3>
               <p className="text-sm sm:text-base font-bold text-[#0C2D57] tracking-wide">
@@ -286,14 +287,14 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
           ========================================================================= */}
       <section id="faculty" className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 py-14 sm:py-20">
         
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-[#E6DECE]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-[#DCE5EB]">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0C2D57] bg-blue-100 px-3 py-1 rounded-full">
               Teaching Faculty & Clinical Specialists
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-[#12161A] mt-2">
-              Distinguished Nursing Faculty
-            </h2>
+              <h2 className="text-3xl sm:text-4xl font-semibold font-serif text-[#11161C] mt-2">
+                Distinguished Nursing Faculty
+              </h2>
           </div>
 
           <div className="text-xs font-bold text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">
@@ -306,7 +307,8 @@ export default function NursingAbout({ onOpenAdmissionModal }) {
           {nursingFaculty.map((fac, idx) => (
             <article 
               key={fac.id}
-              className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs hover:shadow-lg hover:border-blue-300 transition-all duration-300 flex flex-col justify-between group"
+              style={{ transitionDelay: `${(idx % 4) * 60}ms` }}
+              className="reveal-scale bg-white rounded-3xl p-5 border border-[#E4DDD0] shadow-[0_6px_20px_-10px_rgba(18,22,26,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(12,45,87,0.16)] hover:border-blue-300 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 {/* Faculty Photo Placeholder Frame (Small & Balanced) */}

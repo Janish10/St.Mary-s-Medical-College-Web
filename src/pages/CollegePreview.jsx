@@ -19,6 +19,8 @@ import {
 } from '../data/notificationsData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import NursingAbout from './nursing/NursingAbout';
+import CollegeIntroduction from '../components/CollegeIntroduction';
+import ProgramDirectory from '../components/ProgramDirectory';
 import NursingCommittees from './nursing/NursingCommittees';
 import NursingAcademics from './nursing/NursingAcademics';
 import NursingAdmissions from './nursing/NursingAdmissions';
@@ -26,8 +28,8 @@ import NursingGallery from './nursing/NursingGallery';
 import NursingContact from './nursing/NursingContact';
 
 export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeForModal }) {
-  useScrollReveal();
   const { id, subpage } = useParams();
+  useScrollReveal(`${id || 'nursing'}-${subpage || 'main'}`);
   const college = constituentColleges.find(c => c.id === id) || constituentColleges[0];
 
   const isNursing = college.id === 'nursing';
@@ -38,74 +40,56 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
   const galleryScrollRef = useRef(null);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [nursingProgramTab, setNursingProgramTab] = useState('all');
-  const [currentSlide, setCurrentSlide] = useState(0);
 
   const collegeNotifications = getCollegeNotifications(college.id);
 
-  // Automatic Background Image Slider for Nursing College Hero
   useEffect(() => {
-    if (!isNursing) return;
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev === 0 ? 1 : 0));
-    }, 5500); // 5.5s auto transition
-    return () => clearInterval(interval);
-  }, [isNursing]);
-
-  const nursingSlides = college.heroSlides || [
-    {
-      src: "/nursing-hero-v3.jpg",
-      title: "St. Mary's Institute of Nursing Campus Building",
-      caption: "St. Mary's Institute of Nursing, Chinthamani, Puliangudi",
-      badge: "Campus Building"
-    },
-    {
-      src: "/nursing-hero-hd-2.jpg",
-      title: "St. Mary's Nursing Scholars & Clinical Team",
-      caption: "Empowering Future Nursing Leaders at St. Mary's Institute of Nursing",
-      badge: "Nursing Scholars"
-    }
-  ];
+    if (!lightboxImage) return;
+    const closeOnEscape = (event) => { if (event.key === 'Escape') setLightboxImage(null); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [lightboxImage]);
 
   // Dedicated Route Pages for St. Mary's Institute of Nursing
   if (isNursing && subpage) {
     if (subpage === 'about') {
       return (
-        <div className="min-h-screen text-[#12161A] pb-24 bg-slate-50">
+        <div className="min-h-screen text-[#11161C] pb-24 bg-[#F5F8FA]">
           <NursingAbout onOpenAdmissionModal={() => onOpenAdmissionModal('nursing')} />
         </div>
       );
     }
     if (subpage === 'committees') {
       return (
-        <div className="min-h-screen text-[#12161A] pb-24 bg-slate-50">
+        <div className="min-h-screen text-[#11161C] pb-24 bg-[#F5F8FA]">
           <NursingCommittees onOpenAdmissionModal={() => onOpenAdmissionModal('nursing')} />
         </div>
       );
     }
     if (subpage === 'academics') {
       return (
-        <div className="min-h-screen text-[#12161A] pb-24 bg-slate-50">
+        <div className="min-h-screen text-[#11161C] pb-24 bg-[#F5F8FA]">
           <NursingAcademics onOpenAdmissionModal={() => onOpenAdmissionModal('nursing')} />
         </div>
       );
     }
     if (subpage === 'admissions') {
       return (
-        <div className="min-h-screen text-[#12161A] pb-24 bg-slate-50">
+        <div className="min-h-screen text-[#11161C] pb-24 bg-[#F5F8FA]">
           <NursingAdmissions onOpenAdmissionModal={() => onOpenAdmissionModal('nursing')} />
         </div>
       );
     }
     if (subpage === 'gallery') {
       return (
-        <div className="min-h-screen text-[#12161A] pb-24 bg-slate-50">
+        <div className="min-h-screen text-[#11161C] pb-24 bg-[#F5F8FA]">
           <NursingGallery />
         </div>
       );
     }
     if (subpage === 'contact') {
       return (
-        <div className="min-h-screen text-[#12161A] pb-24 bg-slate-50">
+        <div className="min-h-screen text-[#11161C] pb-24 bg-[#F5F8FA]">
           <NursingContact />
         </div>
       );
@@ -129,197 +113,22 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
   };
 
   return (
-    <div className={`min-h-screen text-[#12161A] pb-24 ${
-      isNursing 
-        ? 'bg-slate-50' 
-        : isPharmacy 
-          ? 'bg-[#F0FDF4] bg-gradient-to-b from-[#F0FDF4] via-[#DCFCE7]/30 to-[#F0FDF4]'
-          : 'bg-[#EFF6FF] bg-gradient-to-b from-[#EFF6FF] via-[#DBEAFE]/30 to-[#EFF6FF]'
-    }`}>
+    <div className={`college-page institute-page institute-${college.id} min-h-screen text-[#11161C] pb-24 bg-[#F5F8FA]`}>
       
       {/* =========================================================================
           1. ABOUT SECTION / HERO BANNER (With Official Crest & Distinction)
           ========================================================================= */}
-      <section 
-        id="about" 
-        className="relative w-full overflow-hidden scroll-mt-24"
-      >
-        <div className={`relative w-full flex items-center ${
-          isNursing 
-            ? 'min-h-[500px] sm:min-h-[580px] lg:min-h-[640px]' 
-            : 'min-h-[500px] sm:min-h-[580px] lg:min-h-[640px]'
-        }`}>
-          
-          {/* Background Images / Auto Slider */}
-          {isNursing ? (
-            <div className="absolute inset-0 w-full h-full overflow-hidden">
-              {nursingSlides.map((slide, sIdx) => (
-                <div
-                  key={sIdx}
-                  className={`absolute inset-0 w-full h-full transition-all duration-1000 ease-in-out ${
-                    currentSlide === sIdx 
-                      ? 'opacity-100 scale-100 z-0' 
-                      : 'opacity-0 scale-105 pointer-events-none -z-10'
-                  }`}
-                >
-                  <img 
-                    src={slide.src} 
-                    alt={slide.title} 
-                    className={`w-full h-full object-cover brightness-[1.02] contrast-[1.03] saturate-[1.04] ${
-                      sIdx === 0 
-                        ? 'object-center' 
-                        : 'object-[center_20%] sm:object-[center_22%]'
-                    }`}
-                    loading={sIdx === 0 ? "eager" : "lazy"}
-                  />
-                </div>
-              ))}
-
-              {/* Smooth left-focused readability gradient so text is crystal clear without a separate box or dulling the campus view */}
-              <div
-                className="absolute inset-0 z-1 pointer-events-none"
-                style={{
-                  background:
-                    'linear-gradient(90deg, rgba(7, 24, 46, 0.82) 0%, rgba(7, 24, 46, 0.48) 34%, rgba(7, 24, 46, 0) 62%)'
-                }}
-              ></div>
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent z-1 pointer-events-none"></div>
-            </div>
-          ) : (
-            <>
-              {/* Distinct Hero Image */}
-              <img 
-                src={college.heroImage} 
-                alt={college.name} 
-                className="absolute inset-0 w-full h-full object-cover object-center"
-                loading="eager"
-              />
-
-              {/* Theme Gradient Overlay */}
-              <div className={`absolute inset-0 ${
-                isPharmacy 
-                  ? 'bg-gradient-to-r from-[#022c22]/80 via-[#022c22]/45 to-transparent' 
-                  : 'bg-gradient-to-r from-[#031b3e]/80 via-[#031b3e]/45 to-transparent'
-              }`}></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
-            </>
-          )}
-
-          {/* Overlaid Hero Content */}
-          <div className={`relative w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 z-10 flex flex-col justify-between ${
-            isNursing 
-              ? 'py-10 sm:py-14 min-h-[500px] sm:min-h-[580px] lg:min-h-[640px]' 
-              : 'py-12 sm:py-16 min-h-[500px] sm:min-h-[580px]'
-          }`}>
-            
-            {/* Top Seal Badge */}
-            <div className="flex items-center gap-3">
-              <div className={`w-12 h-12 rounded-full overflow-hidden border-2 border-white/80 shrink-0 shadow-md ${
-                isNursing ? 'bg-white p-0.5' : 'bg-black'
-              }`}>
-                <img 
-                  src={isNursing ? '/nursing-logo.png' : '/st-marys-logo.jpg'} 
-                  alt={isNursing ? "St. Mary's Institute of Nursing Official Crest" : "St. Mary's Crest"} 
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-md text-white font-semibold text-xs tracking-wider border border-white/20 ${
-                isNursing ? 'bg-[#07182E]/70 shadow-md' : 'bg-black/40'
-              }`}>
-                <span className={`w-2 h-2 rounded-full animate-pulse ${
-                  isNursing ? 'bg-emerald-400' : isPharmacy ? 'bg-emerald-300' : 'bg-blue-300'
-                }`}></span>
-                <span>
-                  {isNursing 
-                    ? "Govt. of Tamil Nadu Approved • INC New Delhi • TNC Chennai • TN Dr. M.G.R. Univ" 
-                    : `${college.approval.split('|')[0]} • Est. ${college.establishedYear}`
-                  }
-                </span>
-              </span>
-            </div>
-
-            {/* Headline & Description */}
-            <div className={`${isNursing ? 'max-w-xl lg:max-w-2xl' : 'max-w-3xl 2xl:max-w-4xl'} space-y-4 my-6`}>
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-display leading-[1.15] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-                {college.name}
-              </h1>
-              
-              <p className="text-sm sm:text-base text-slate-100 font-medium max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
-                {college.tagline}
-              </p>
-
-              <p className="text-xs sm:text-sm text-slate-100 max-w-lg leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
-                {college.description}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  onClick={() => onSelectCollegeForModal(college.id)}
-                  className={`px-7 py-3 rounded-full font-bold text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer ${college.themeClasses.primary}`}
-                >
-                  Apply for {college.shortTitle} 2026
-                </button>
-                <a
-                  href="#academics"
-                  className={`px-6 py-3 rounded-full text-white font-semibold text-xs backdrop-blur-sm border border-white/40 transition-all cursor-pointer ${
-                    isNursing ? 'bg-[#07182E]/70 hover:bg-[#07182E]/90' : 'bg-white/20 hover:bg-white/30'
-                  }`}
-                >
-                  Explore Programs
-                </a>
-              </div>
-            </div>
-
-            {/* Minimal Arrow Controls Only (Nursing College) */}
-            {isNursing && (
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-white/15 mt-2">
-                <div className="flex items-center gap-1.5">
-                  {nursingSlides.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCurrentSlide(idx)}
-                      aria-label={`Slide ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        currentSlide === idx ? 'w-6 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
-                      }`}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => setCurrentSlide((prev) => (prev === 0 ? nursingSlides.length - 1 : prev - 1))}
-                    className="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 border border-white/25 flex items-center justify-center text-white cursor-pointer transition-all shadow-sm"
-                    aria-label="Previous Slide"
-                    title="Previous Slide"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setCurrentSlide((prev) => (prev === nursingSlides.length - 1 ? 0 : prev + 1))}
-                    className="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 border border-white/25 flex items-center justify-center text-white cursor-pointer transition-all shadow-sm"
-                    aria-label="Next Slide"
-                    title="Next Slide"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-
-        </div>
-      </section>
+      <CollegeIntroduction key={college.id} college={college} onApply={onSelectCollegeForModal} />
 
       {/* =========================================================================
           PRINCIPAL SECTION (Specifically for St. Mary's Institute of Nursing)
           ========================================================================= */}
       {isNursing && (
         <section id="principal" className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 pt-14 pb-6 scroll-mt-24">
-          <div className="bg-white rounded-3xl p-6 sm:p-12 border border-slate-200 shadow-sm flex flex-col items-center text-center">
+          <div className="scroll-reveal bg-white rounded-2xl p-6 sm:p-12 border border-[#DCE5EB] shadow-[0_14px_38px_-14px_rgba(17,22,28,0.1)] flex flex-col items-center text-center">
             
             <div className="max-w-2xl mx-auto mb-6">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F5F8FA] border border-[#DCE5EB] text-[#11161C] text-xs font-bold uppercase tracking-wider mb-2">
                 <GraduationCap className="w-3.5 h-3.5 text-[#0C2D57]" />
                 <span>Academic Leadership • Institute of Nursing</span>
               </span>
@@ -327,11 +136,11 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
 
             {/* Principal Official Portrait */}
             <div className="relative group mb-6">
-              <div className="w-64 h-76 sm:w-80 sm:h-96 md:w-96 md:h-[430px] rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-slate-50 transition-all duration-300">
+              <div className="w-64 h-76 sm:w-80 sm:h-96 md:w-96 md:h-[430px] rounded-2xl overflow-hidden shadow-[0_18px_40px_-14px_rgba(17,22,28,0.22)] border border-[#DCE5EB] bg-[#F5F8FA] transition-all duration-300">
                 <img
                   src="/principal-nursing.jpg"
                   alt="Dr. Shermila Jones - Principal, St. Mary's Institute of Nursing"
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   style={{ imageRendering: '-webkit-optimize-contrast' }}
                 />
               </div>
@@ -339,17 +148,17 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
 
             {/* Concise Message Placed Directly UNDER the Photo */}
             <div className="max-w-2xl space-y-2.5">
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#12161A] tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] tracking-tight">
                 Dr. Shermila Jones
               </h3>
               <p className="text-sm sm:text-base font-bold text-[#0C2D57] tracking-wide">
                 M.Sc (N)., M.Sc(Psy)., Ph.D(N)., D.Sc.
               </p>
-              <p className="text-xs uppercase tracking-widest text-slate-500 font-semibold">
+              <p className="text-xs uppercase tracking-[0.16em] text-[#55606E] font-semibold">
                 Principal, St. Mary’s Institute of Nursing
               </p>
 
-              <blockquote className="text-slate-600 text-sm sm:text-base leading-relaxed italic bg-blue-50/50 rounded-2xl p-5 sm:p-6 border border-blue-200/60 mt-4">
+              <blockquote className="font-serif text-[#1E242B] text-base sm:text-lg leading-relaxed italic bg-[#F5F8FA] rounded-2xl p-6 sm:p-7 border border-[#DCE5EB] mt-4">
                 "At St. Mary’s Institute of Nursing, we unite academic precision with compassionate clinical practice across high-fidelity simulation labs and hospital rotations."
               </blockquote>
 
@@ -374,13 +183,14 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
           ========================================================================= */}
       {isNursing && (
         <section className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 pt-6 pb-6">
-          <div className="bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 text-center lg:text-left max-w-2xl">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-blue-200 text-xs font-bold uppercase tracking-wider border border-white/20">
+          <div className="scroll-reveal relative overflow-hidden bg-[#0A213F] text-white rounded-2xl p-8 sm:p-10 border border-white/10 shadow-[0_20px_44px_-14px_rgba(10,33,63,0.45)] flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none" />
+            <div className="relative space-y-3 text-center lg:text-left max-w-2xl">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-bold uppercase tracking-wider border border-white/15">
                 <ShieldCheck className="w-4 h-4 text-blue-200" />
                 <span>Statutory Campus Governance</span>
               </span>
-              <h3 className="text-2xl sm:text-3xl font-bold font-display text-white">
+              <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-white">
                 Statutory Student & Campus Committees
               </h3>
               <p className="text-sm text-blue-100 leading-relaxed">
@@ -395,10 +205,10 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
               </div>
             </div>
 
-            <div className="shrink-0">
+            <div className="relative shrink-0">
               <Link
                 to="/colleges/nursing/committees"
-                className="px-7 py-3.5 rounded-full bg-white text-[#0C2D57] font-bold text-xs hover:bg-blue-50 shadow-md transition-all flex items-center gap-2"
+                className="btn-primary px-7 py-3.5 rounded-full bg-white text-[#0A213F] font-semibold text-xs hover:bg-emerald-50 shadow-md flex items-center gap-2"
               >
                 <span>View All Committee Members</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -414,22 +224,22 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
       <section id="academics" className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 pt-16 scroll-mt-24">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DCE5EB] pb-5 mb-10">
           <div>
-            <span className={`text-xs font-bold uppercase tracking-wider ${college.themeClasses.accentText}`}>
+            <span className={`text-xs font-bold uppercase tracking-[0.14em] ${college.themeClasses.accentText}`}>
               Curriculum & Degrees
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-display text-[#12161A] mt-1">
+            <h2 className="text-3xl sm:text-4xl font-semibold font-serif text-[#11161C] mt-1 tracking-[-0.02em]">
               Degree Pathways & Programs
             </h2>
-            <p className="text-slate-600 text-sm mt-1">
+            <p className="text-[#55606E] text-sm mt-1">
               Affiliated with The Tamil Nadu Dr. M.G.R. Medical University & statutory councils.
             </p>
           </div>
 
           <button
             onClick={() => onSelectCollegeForModal(college.id)}
-            className="btn-primary px-6 py-3 rounded-full bg-[#12161A] hover:bg-black text-white font-bold text-xs uppercase tracking-wider self-start md:self-auto shadow-sm cursor-pointer"
+            className="btn-primary px-6 py-3 rounded-full bg-[#11161C] hover:bg-[#087E83] text-white font-semibold text-xs uppercase tracking-wider self-start md:self-auto shadow-sm cursor-pointer"
           >
             Admissions Enquiry
           </button>
@@ -471,70 +281,12 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
           </div>
         ) : null}
 
-        {/* Programs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {(isNursing 
-            ? (nursingProgramTab === 'all' 
-                ? college.keyPrograms 
-                : college.keyPrograms.filter(p => p.status === nursingProgramTab))
-            : college.keyPrograms
-          ).map((prog, idx) => (
-            <div 
-              key={idx}
-              className={`p-7 rounded-3xl bg-white border ${college.themeClasses.cardBorder} shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-6 ${
-                isNursing ? 'hover:border-slate-300' : ''
-              }`}
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-                    prog.status === 'upcoming' 
-                      ? 'bg-amber-100 text-amber-800 border border-amber-200' 
-                      : college.themeClasses.pill
-                  }`}>
-                    {prog.badge || prog.duration}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
-                    {prog.seats}
-                  </span>
-                </div>
+        <ProgramDirectory college={college} onApply={onSelectCollegeForModal} programs={isNursing && nursingProgramTab !== 'all' ? college.keyPrograms.filter((program) => program.status === nursingProgramTab) : college.keyPrograms} />
+      </section>
 
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-display text-[#12161A]">
-                    {prog.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    <strong className="text-slate-700">Eligibility:</strong> {prog.eligibility}
-                  </p>
-                </div>
-
-                <div className="pt-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                    Key Highlights
-                  </span>
-                  <ul className="space-y-1.5 text-xs text-slate-600">
-                    {prog.highlights.map((h, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${college.themeClasses.accentText}`} />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <button
-                  onClick={() => onSelectCollegeForModal(college.id)}
-                  className={`font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors ${college.themeClasses.accentText}`}
-                >
-                  <span>Enquire Seat for this Program</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+      <section id="departments" className="department-section">
+        <div className="section-heading"><span className="eyebrow">Academic Departments</span><h2>Specialist education. Clinical expertise.</h2></div>
+        <div className="department-grid">{college.departments.map((department) => <article key={department.name} className="department-card scroll-reveal"><h3>{department.name}</h3><p>{department.desc}</p></article>)}</div>
       </section>
 
       {/* =========================================================================
@@ -542,18 +294,14 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
              (Pure high-quality clinical/lab images for all 3 constituent colleges)
           ========================================================================= */}
       <section id="infrastructure" className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 pt-16 scroll-mt-24">
-        <div className={`p-8 sm:p-12 rounded-3xl bg-white border ${college.themeClasses.cardBorder} shadow-sm ${
-          isNursing ? 'border-slate-200 shadow-md' :
-          isPharmacy ? 'border-emerald-200/90 shadow-[0_12px_40px_rgba(5,150,105,0.08)]' :
-          'border-blue-200/90 shadow-[0_12px_40px_rgba(37,99,235,0.08)]'
-        }`}>
+        <div className="scroll-reveal p-8 sm:p-12 rounded-2xl bg-white border border-[#DCE5EB] shadow-[0_14px_38px_-14px_rgba(17,22,28,0.09)]">
           
           {/* Preserved Section Heading & Subheading */}
-          <div className="max-w-2xl mb-8">
-            <span className={`text-xs font-bold uppercase tracking-wider ${college.themeClasses.accentText}`}>
+          <div className="max-w-2xl border-b border-[#E2E9E4] pb-4 mb-8">
+            <span className={`text-xs font-bold uppercase tracking-[0.14em] ${college.themeClasses.accentText}`}>
               Hands-On Infrastructure
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#12161A] mt-1">
+            <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] mt-1">
               Advanced Skill Labs & Training Stations
             </h3>
           </div>
@@ -565,7 +313,8 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
             {(isNursing ? skillLabImages.slice(0, 6) : skillLabImages.slice(0, 3)).map((lab, idx) => (
               <div 
                 key={idx}
-                className={`group relative rounded-2xl overflow-hidden bg-white border shadow-sm hover:shadow-xl transition-all duration-300 ${
+                style={{ animationDelay: `${idx * 130}ms` }}
+                className={`reveal-scale group relative rounded-2xl overflow-hidden bg-white border shadow-sm hover:shadow-xl transition-all duration-300 ${
                   isNursing ? 'border-blue-200/80 hover:border-blue-400' :
                   isPharmacy ? 'border-emerald-200/80 hover:border-emerald-400' :
                   'border-blue-200/80 hover:border-blue-400'
@@ -579,7 +328,7 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
                     alt={lab.alt || lab.title}
                     title={lab.title}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
                   
@@ -619,15 +368,15 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
       <section id="gallery" className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 pt-16 scroll-mt-24">
         
         {/* Section Header with Left / Right Scroll Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DCE5EB] pb-5 mb-8">
           <div>
-            <span className={`text-xs font-bold uppercase tracking-wider ${college.themeClasses.accentText}`}>
+            <span className={`text-xs font-bold uppercase tracking-[0.14em] ${college.themeClasses.accentText}`}>
               Campus Moments & Culture
             </span>
-            <h3 className="text-3xl sm:text-4xl font-bold font-display text-[#12161A] mt-1">
+            <h3 className="text-3xl sm:text-4xl font-semibold font-serif text-[#11161C] mt-1 tracking-[-0.02em]">
               Events & Celebrations Gallery
             </h3>
-            <p className="text-slate-600 text-sm mt-1">
+            <p className="text-[#55606E] text-sm mt-1">
               Vibrant campus celebrations, clinical ceremonies, festive gatherings, and student achievements.
             </p>
           </div>
@@ -652,7 +401,7 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => scrollGallery('left')}
-                className="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-[#E6DECE] flex items-center justify-center text-slate-700 shadow-xs transition-all cursor-pointer active:scale-95"
+                className="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-[#DCE5EB] flex items-center justify-center text-slate-700 shadow-xs transition-all cursor-pointer active:scale-95"
                 title="Scroll Left"
                 aria-label="Scroll gallery left"
               >
@@ -660,7 +409,7 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
               </button>
               <button
                 onClick={() => scrollGallery('right')}
-                className="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-[#E6DECE] flex items-center justify-center text-slate-700 shadow-xs transition-all cursor-pointer active:scale-95"
+                className="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-[#DCE5EB] flex items-center justify-center text-slate-700 shadow-xs transition-all cursor-pointer active:scale-95"
                 title="Scroll Right"
                 aria-label="Scroll gallery right"
               >
@@ -680,6 +429,10 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
             <div
               key={item.id}
               onClick={() => setLightboxImage(item)}
+              onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setLightboxImage(item); } }}
+              role="button"
+              tabIndex={0}
+              aria-label={`View ${item.title}`}
               className={`w-[280px] sm:w-[340px] lg:w-[360px] shrink-0 snap-start group relative rounded-2xl overflow-hidden bg-white border ${college.themeClasses.cardBorder} shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col`}
             >
               {/* Clean Photo */}
@@ -689,7 +442,7 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
                   alt={item.alt || item.title}
                   title={item.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                 />
                 <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
                   <ZoomIn className="w-3.5 h-3.5" />
@@ -709,11 +462,14 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
         {/* Lightbox Modal */}
         {lightboxImage && (
           <div 
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn"
+            className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 animate-backdropIn"
             onClick={() => setLightboxImage(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxImage.title}
           >
             <div 
-              className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20 my-auto text-[#12161A]"
+              className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-[0_32px_70px_-16px_rgba(0,0,0,0.45)] border border-white/20 my-auto text-[#12161A] animate-modalIn"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
@@ -758,14 +514,14 @@ export default function CollegePreview({ onOpenAdmissionModal, onSelectCollegeFo
           4B. INSTITUTION-SPECIFIC CIRCULARS & NOTIFICATIONS
           ========================================================================= */}
       <section id="notices" className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16 pt-16 scroll-mt-24">
-        <div className={`p-8 sm:p-10 rounded-3xl bg-white border ${college.themeClasses.cardBorder} shadow-sm`}>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div className="scroll-reveal p-8 sm:p-10 rounded-2xl bg-white border border-[#DCE5EB] shadow-[0_14px_38px_-14px_rgba(17,22,28,0.09)]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E2E9E4]">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-[#0C2D57] text-xs font-bold uppercase tracking-wider mb-2">
-                <Bell className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F8FA] border border-[#DCE5EB] text-[#0C2D57] text-xs font-bold uppercase tracking-wider mb-2">
+                <Bell className="w-3.5 h-3.5 text-emerald-700" />
                 <span>Notice Board</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#12161A]">
+              <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C]">
                 {college.shortTitle} Notice Board
               </h3>
             </div>

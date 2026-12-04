@@ -1,71 +1,26 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { 
   Phone, Mail, MapPin, 
   ArrowRight, Navigation, Users, BarChart3 
 } from 'lucide-react';
 import { institutionInfo, constituentColleges } from '../data/portalData';
 
-const VISITOR_EPOCH_MS = new Date(2025, 0, 1).getTime();
-const HISTORICAL_BASE_VISITORS = 18450;
-const DAILY_GROWTH_STEP = 210;
-
-function getVisitorCounts() {
-  const now = new Date();
-  const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const todayMidnightMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const daysElapsed = Math.max(0, Math.floor((todayMidnightMs - VISITOR_EPOCH_MS) / 86400000));
-
-  // Deterministic per-day visitor target (140 - 194 visitors/day) & intra-day progress
-  const dailyCapacity = 140 + ((daysElapsed * 23 + now.getDate() * 7) % 55);
-  const minutesToday = now.getHours() * 60 + now.getMinutes();
-  const baseTodayCount = Math.max(12, Math.floor((minutesToday / 1440) * dailyCapacity));
-
-  let todayBonus = 0;
-  let totalBonus = 0;
-
-  try {
-    const storedDate = localStorage.getItem('smmc_visitor_date');
-    const savedTodayBonus = parseInt(localStorage.getItem('smmc_visitor_today_bonus') || '0', 10) || 0;
-    const savedTotalBonus = parseInt(localStorage.getItem('smmc_visitor_total_bonus') || '0', 10) || 0;
-
-    todayBonus = storedDate === todayKey ? savedTodayBonus : 0;
-    totalBonus = savedTotalBonus;
-
-    if (!sessionStorage.getItem('smmc_visit_counted')) {
-      todayBonus += 1;
-      totalBonus += 1;
-      localStorage.setItem('smmc_visitor_date', todayKey);
-      localStorage.setItem('smmc_visitor_today_bonus', String(todayBonus));
-      localStorage.setItem('smmc_visitor_total_bonus', String(totalBonus));
-      sessionStorage.setItem('smmc_visit_counted', '1');
-    }
-  } catch {
-    // Fallback cleanly if storage is unavailable
-  }
-
-  const todayVisitors = baseTodayCount + todayBonus;
-  const totalVisitors = HISTORICAL_BASE_VISITORS + daysElapsed * DAILY_GROWTH_STEP + baseTodayCount + totalBonus;
-
-  return {
-    todayVisitors,
-    totalVisitors
-  };
-}
-
 export default function Footer({ onOpenAdmissionModal }) {
-  const [visitorCounts] = useState(() => getVisitorCounts());
+  const { pathname } = useLocation();
+  const currentCollege = constituentColleges.find((college) => pathname.startsWith(`/colleges/${college.id}`));
   return (
-    <footer className="font-urbanist bg-[#12161A] text-slate-300 pt-7 pb-5 border-t border-[#232930]">
-      <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
+    <footer id="contact" className="relative bg-[#0B0F14] text-slate-300 pt-12 pb-8 border-t border-white/10 overflow-hidden">
+      <div className="bg-dark-grid absolute inset-0 opacity-40 pointer-events-none" />
+      <div className="relative w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
         
         {/* Main Footer Links & Info */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 pb-5 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-8 border-b border-white/10">
           
           {/* Col 1: Identity & Official Logo */}
-          <div className="lg:col-span-2 space-y-2.5">
+          <div className="lg:col-span-2 space-y-3.5">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-emerald-500 bg-black shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-full overflow-hidden border border-emerald-400/50 bg-black shrink-0 shadow-sm ring-2 ring-white/10">
                 <img 
                   src="/st-marys-logo.jpg" 
                   alt="St. Mary's Medical College Official Logo" 
@@ -73,10 +28,10 @@ export default function Footer({ onOpenAdmissionModal }) {
                 />
               </div>
               <div>
-                <h4 className="font-bold text-2xl sm:text-[1.65rem] text-white font-urbanist tracking-tight">
+                <h4 className="font-serif font-semibold text-xl sm:text-[1.45rem] text-white tracking-[-0.01em]">
                   ST. MARY’S MEDICAL COLLEGE
                 </h4>
-                <p className="text-sm sm:text-base text-slate-300 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
                   Run by Thangammal Memorial Social Welfare Trust
                 </p>
               </div>
@@ -92,7 +47,7 @@ export default function Footer({ onOpenAdmissionModal }) {
 
               {/* Rectangular Campus Map Frame directly below address */}
               <div className="pt-0.5">
-                <div className="relative w-full max-w-[300px] h-24 sm:h-28 rounded-xl overflow-hidden border border-slate-700 shadow-md bg-slate-900 group">
+                <div id="location-map" className="relative w-full max-w-[300px] h-24 sm:h-28 rounded-xl overflow-hidden border border-white/15 shadow-lg bg-slate-900 group">
                   <iframe
                     title="St. Mary's Institute of Nursing Map"
                     src={institutionInfo.contact.googleMapsEmbedUrl}
@@ -100,7 +55,7 @@ export default function Footer({ onOpenAdmissionModal }) {
                     height="100%"
                     style={{ border: 0 }}
                     allowFullScreen=""
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="w-full h-full"
                   ></iframe>
@@ -108,9 +63,9 @@ export default function Footer({ onOpenAdmissionModal }) {
                     href={institutionInfo.contact.googleMapsDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-slate-950/90 hover:bg-emerald-600 text-white text-xs font-bold transition-all shadow-md flex items-center gap-1 border border-white/20 backdrop-blur-xs"
+                    className="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-slate-950/90 hover:bg-emerald-600 text-white text-xs font-bold transition-all duration-200 shadow-md flex items-center gap-1 border border-white/20 backdrop-blur-sm"
                   >
-                    <Navigation className="w-3 h-3 text-emerald-400 group-hover:text-white" />
+                    <Navigation className="w-3 h-3 text-emerald-400 group-hover:text-white transition-colors" />
                     <span>Navigate</span>
                   </a>
                 </div>
@@ -119,11 +74,11 @@ export default function Footer({ onOpenAdmissionModal }) {
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5">
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Admissions: {institutionInfo.contact.admissionsPhone}</span>
+                  <a href={`tel:${institutionInfo.contact.admissionsPhone.replace(/\s/g, '')}`}>Admissions: {institutionInfo.contact.admissionsPhone}</a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>{institutionInfo.contact.generalEmail}</span>
+                  <a href={`mailto:${institutionInfo.contact.generalEmail}`}>{institutionInfo.contact.generalEmail}</a>
                 </div>
               </div>
             </div>
@@ -131,18 +86,18 @@ export default function Footer({ onOpenAdmissionModal }) {
 
           {/* Col 2: Group of Institutions */}
           <div>
-            <h5 className="font-extrabold text-white text-base sm:text-lg uppercase tracking-wider mb-2.5 font-urbanist">
+            <h5 className="font-semibold text-slate-400 text-xs uppercase tracking-[0.16em] mb-4">
               Group of Institutions
             </h5>
-            <ul className="space-y-2 text-base">
+            <ul className="space-y-2.5 text-sm sm:text-[15px]">
               {constituentColleges.map((col) => (
                 <li key={col.id}>
                   <Link
                     to={`/colleges/${col.id}`}
-                    className="hover:text-emerald-400 text-slate-100 font-semibold transition-colors flex items-center justify-between group"
+                    className="hover:text-emerald-400 text-slate-200 font-medium transition-colors duration-200 flex items-center justify-between group py-0.5"
                   >
                     <span>{col.name}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 transition-colors shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all duration-200 shrink-0" />
                   </Link>
                 </li>
               ))}
@@ -151,10 +106,10 @@ export default function Footer({ onOpenAdmissionModal }) {
 
           {/* Col 3: Quick Links */}
           <div>
-            <h5 className="font-extrabold text-white text-base sm:text-lg uppercase tracking-wider mb-2.5 font-urbanist">
+            <h5 className="font-semibold text-slate-400 text-xs uppercase tracking-[0.16em] mb-4">
               Main Campus
             </h5>
-            <ul className="space-y-2 text-base text-slate-200">
+            <ul className="space-y-2.5 text-sm sm:text-[15px] text-slate-300">
               <li>
                 <Link to="/" className="hover:text-white transition-colors">
                   Home Portal
@@ -180,18 +135,18 @@ export default function Footer({ onOpenAdmissionModal }) {
 
           {/* Col 4: Admissions Support */}
           <div>
-            <h5 className="font-extrabold text-white text-base sm:text-lg uppercase tracking-wider mb-2.5 font-urbanist">
+            <h5 className="font-semibold text-slate-400 text-xs uppercase tracking-[0.16em] mb-4">
               Admissions Help
             </h5>
-            <div className="space-y-2.5">
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[15px]">
-                <p className="font-bold text-white">Academic Session 2026–27</p>
-                <p className="text-slate-300 mt-1 leading-snug">Direct counseling available daily from 8:30 AM to 5:00 PM.</p>
+            <div className="space-y-3">
+              <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm">
+                <p className="font-semibold text-white">Academic Session 2026–27</p>
+                <p className="text-slate-400 mt-1 leading-snug text-xs sm:text-sm">Direct counseling available daily from 8:30 AM to 5:00 PM.</p>
               </div>
 
               <button
-                onClick={onOpenAdmissionModal}
-                className="w-full py-2.5 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base transition-colors cursor-pointer"
+                onClick={() => onOpenAdmissionModal(currentCollege?.id || 'nursing')}
+                className="btn-primary w-full py-2.5 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm cursor-pointer"
               >
                 Apply Online
               </button>
@@ -203,7 +158,7 @@ export default function Footer({ onOpenAdmissionModal }) {
         {/* Bottom Bar */}
         <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-3 text-[15px] text-slate-300">
           <div>
-            © {new Date().getFullYear()} St. Mary’s Institute of Nursing, Puliangudi. All rights reserved.
+            © {new Date().getFullYear()} {currentCollege?.name || institutionInfo.name}, Puliangudi. All rights reserved.
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -219,26 +174,6 @@ export default function Footer({ onOpenAdmissionModal }) {
           </div>
         </div>
 
-        {/* Visitor Statistics Bar below Footer across all 3 Institutes */}
-        <div className="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-center text-[15px]">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-200">
-              <Users className="w-4 h-4 text-emerald-400" />
-              <span className="text-slate-300">Today&apos;s Visitors:</span>
-              <span className="font-bold text-white tabular-nums">
-                {visitorCounts.todayVisitors.toLocaleString('en-IN')}
-              </span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-200">
-              <BarChart3 className="w-4 h-4 text-emerald-400" />
-              <span className="text-slate-300">Total Visitors:</span>
-              <span className="font-bold text-emerald-400 tabular-nums">
-                {visitorCounts.totalVisitors.toLocaleString('en-IN')}
-              </span>
-            </div>
-          </div>
-        </div>
 
       </div>
     </footer>

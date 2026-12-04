@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Camera, Calendar, ZoomIn, X, ChevronRight, ChevronLeft, Sparkles, ArrowRight, Tag, Filter
@@ -23,6 +23,16 @@ export default function NursingGallery() {
     : nursingPhotos.filter(p => p.category === selectedCategory);
 
   const activePhoto = lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null;
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKey = (event) => {
+      if (event.key === 'Escape') setLightboxIndex(null);
+      if (event.key === 'ArrowRight') setLightboxIndex((index) => (index + 1) % filteredPhotos.length);
+      if (event.key === 'ArrowLeft') setLightboxIndex((index) => (index - 1 + filteredPhotos.length) % filteredPhotos.length);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [lightboxIndex, filteredPhotos.length]);
 
   const handleNextPhoto = () => {
     if (lightboxIndex !== null) {
@@ -37,13 +47,14 @@ export default function NursingGallery() {
   };
 
   return (
-    <div className="w-full">
+    <div className="nursing-subpage w-full">
       
       {/* =========================================================================
           1. GALLERY HEADER & BREADCRUMB
           ========================================================================= */}
-      <section className="relative bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white py-14 sm:py-18 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <section className="relative bg-[#0A203E] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+        <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none"></div>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
         <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
           
           <nav className="flex items-center gap-2 text-xs font-semibold text-blue-200 mb-4" aria-label="Breadcrumb">
@@ -59,10 +70,10 @@ export default function NursingGallery() {
               <Camera className="w-3.5 h-3.5 text-blue-200" />
               <span>Campus Life & Photographic Highlights</span>
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
+            <h1 className="hero-stagger-1 text-3xl sm:text-5xl font-semibold font-serif tracking-[-0.02em] text-white leading-tight">
               Events & Campus Moments Gallery
             </h1>
-            <p className="text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
+            <p className="hero-stagger-2 text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
               Explore authentic glimpses of St. Mary's Institute of Nursing: high-fidelity simulation labs, modular surgical suites, central academic library, digital smart classrooms, and clinical student celebrations.
             </p>
           </div>
@@ -106,28 +117,31 @@ export default function NursingGallery() {
             <article
               key={item.id}
               onClick={() => setLightboxIndex(idx)}
-              className="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-xs hover:shadow-xl hover:border-blue-300 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+              role="button" tabIndex={0} aria-label={`View ${item.title}`}
+              onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setLightboxIndex(idx); } }}
+              style={{ animationDelay: `${(idx % 8) * 35}ms` }}
+              className="animate-fadeIn group relative rounded-2xl overflow-hidden bg-white border border-[#DCE5EB] shadow-[0_8px_22px_-12px_rgba(18,22,26,0.12)] hover:shadow-[0_20px_42px_-12px_rgba(12,45,87,0.22)] hover:border-blue-300 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                 <img
                   src={item.image}
                   alt={item.alt || item.title}
                   title={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  loading="lazy" decoding="async"
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-75 group-hover:opacity-95 transition-opacity"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300"></div>
                 
                 {/* Category Pill Tag */}
                 <div className="absolute top-3 left-3">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white border border-white/20">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/55 backdrop-blur-md text-white border border-white/20">
                     {item.category}
                   </span>
                 </div>
 
                 {/* Zoom Icon */}
-                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-200 shadow-sm">
                   <ZoomIn className="w-4 h-4" />
                 </div>
 
@@ -138,16 +152,11 @@ export default function NursingGallery() {
               </div>
 
               {/* Card Meta & Description */}
-              <div className="p-4 bg-white flex-1 flex flex-col justify-between space-y-3">
-             
-
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-bold text-[#0C2D57]">
-                  <span className="group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
-                    <span>View full photo</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </span>
-                  
-                </div>
+              <div className="px-4 py-3 bg-white flex items-center justify-between text-[11px] font-bold text-[#0C2D57]">
+                <span className="group-hover:translate-x-0.5 transition-transform flex items-center gap-1.5">
+                  <span>View full photo</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </article>
           ))}
@@ -160,11 +169,12 @@ export default function NursingGallery() {
           ========================================================================= */}
       {activePhoto && (
         <div 
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-backdropIn"
           onClick={() => setLightboxIndex(null)}
+          role="dialog" aria-modal="true" aria-label={activePhoto.title}
         >
           <div 
-            className="relative max-w-5xl w-full bg-[#12161A] text-white rounded-3xl overflow-hidden shadow-2xl border border-white/15"
+            className="relative max-w-5xl w-full bg-[#12161A] text-white rounded-3xl overflow-hidden shadow-[0_32px_70px_-16px_rgba(0,0,0,0.65)] border border-white/15 animate-modalIn"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}

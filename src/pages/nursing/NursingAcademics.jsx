@@ -16,13 +16,14 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
   const allPrograms = nursingCollege?.keyPrograms || [];
 
   return (
-    <div className="w-full">
+    <div className="nursing-subpage w-full">
       
       {/* =========================================================================
           1. ACADEMICS HEADER & BREADCRUMB
           ========================================================================= */}
-      <section className="relative bg-gradient-to-r from-[#0C2D57] via-[#123B70] to-[#0A2344] text-white py-14 sm:py-18 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <section className="relative bg-[#0A203E] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+        <div className="bg-dark-grid absolute inset-0 opacity-45 pointer-events-none"></div>
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
         <div className="relative max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
           
           <nav className="flex items-center gap-2 text-xs font-semibold text-blue-200 mb-4" aria-label="Breadcrumb">
@@ -38,10 +39,10 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
               <BookOpen className="w-3.5 h-3.5 text-blue-200" />
               <span>Curriculum & Degree Pathways</span>
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
+            <h1 className="hero-stagger-1 text-3xl sm:text-5xl font-semibold font-serif tracking-[-0.02em] text-white leading-tight">
               Nursing Academics & Degree Programs
             </h1>
-            <p className="text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
+            <p className="hero-stagger-2 text-sm sm:text-base text-blue-100/90 mt-3 leading-relaxed">
               Approved by Government of Tamil Nadu (G.O.225), Indian Nursing Council (INC New Delhi), Tamil Nadu Nurses and Midwives Council (TNC Chennai), and Affiliated to The Tamil Nadu Dr. M.G.R. Medical University. Comprehensive clinical theory paired with 1,200+ bed hospital rotations and advanced simulation labs.
             </p>
           </div>
@@ -59,7 +60,7 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
             <span className="text-xs font-bold uppercase tracking-wider text-[#0C2D57] bg-blue-100 px-3 py-1 rounded-full">
               Academic Offerings
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[#12161A] mt-2">
+            <h2 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] mt-2">
               Programs of Study
             </h2>
             <p className="text-slate-600 text-sm mt-1">
@@ -139,9 +140,9 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
               return (
                 <div 
                   key={idx}
-                  className={`bg-white rounded-3xl p-8 border-2 ${
-                    isAvailable ? 'border-emerald-200 shadow-md' : 'border-amber-200/90 shadow-sm'
-                  } hover:shadow-xl transition-all flex flex-col justify-between`}
+                  className={`animate-fadeIn bg-white rounded-3xl p-8 border-2 ${
+                    isAvailable ? 'border-emerald-200/90 shadow-[0_12px_32px_-12px_rgba(5,150,105,0.16)]' : 'border-amber-200/90 shadow-[0_12px_32px_-12px_rgba(217,119,6,0.12)]'
+                  } hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between`}
                 >
                   <div className="space-y-6">
                     <div className="flex items-center justify-between gap-2">
@@ -158,7 +159,7 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
                     </div>
 
                     <div>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#12161A]">
+                      <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C]">
                         {prog.name}
                       </h3>
                       <p className="text-xs text-[#0C2D57] font-bold mt-1">
@@ -238,7 +239,7 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
           <span className="text-xs font-bold uppercase tracking-wider text-[#0C2D57] bg-blue-100 px-3 py-1 rounded-full">
             Clinical Divisions
           </span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#12161A] mt-2">
+          <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] mt-2">
             Academic & Clinical Departments
           </h3>
           <p className="text-slate-600 text-sm mt-1">
@@ -250,7 +251,8 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
           {nursingCollege?.departments.map((dept, idx) => (
             <div 
               key={idx}
-              className="bg-white rounded-3xl p-6 border border-blue-200 shadow-xs hover:shadow-md transition-all"
+              style={{ transitionDelay: `${(idx % 3) * 70}ms` }}
+              className="scroll-reveal bg-white rounded-3xl p-6 border border-[#DCE4EE] shadow-[0_8px_22px_-12px_rgba(18,22,26,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(12,45,87,0.14)] hover:-translate-y-1 transition-all duration-300"
             >
               <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#0C2D57] flex items-center justify-center font-bold text-sm mb-4">
                 0{idx + 1}
@@ -274,7 +276,7 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
           <span className="text-xs font-bold uppercase tracking-wider text-[#0C2D57] bg-blue-100 px-3 py-1 rounded-full">
             Hands-On Infrastructure
           </span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#12161A] mt-2">
+          <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-[#11161C] mt-2">
             Advanced Skill Labs & Training Stations
           </h3>
           <p className="text-slate-600 text-sm mt-1">
@@ -283,17 +285,18 @@ export default function NursingAcademics({ onOpenAdmissionModal }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {nursingSkillLabImages.map((lab) => (
+          {nursingSkillLabImages.map((lab, idx) => (
             <div
-              key={lab.id}
-              className="bg-white rounded-3xl overflow-hidden border border-blue-200 shadow-xs hover:shadow-lg transition-all group"
+              key={lab.id || idx}
+              style={{ transitionDelay: `${(idx % 3) * 70}ms` }}
+              className="reveal-scale bg-white rounded-3xl overflow-hidden border border-[#DCE4EE] shadow-[0_8px_22px_-12px_rgba(18,22,26,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(12,45,87,0.18)] hover:-translate-y-1 transition-all duration-300 group"
             >
               <div className="relative h-52 overflow-hidden bg-slate-100">
                 <img
                   src={lab.image}
                   alt={lab.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                 <div className="absolute top-3 left-3">

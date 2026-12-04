@@ -1,13 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import MotionDesign from './components/MotionDesign';
+import DialogAccessibility from './components/DialogAccessibility';
 import AdmissionModal from './components/AdmissionModal';
 import NotificationDetailModal from './components/NotificationDetailModal';
 import { NotificationProvider } from './context/NotificationContext';
 import Home from './pages/Home';
-import CollegePreview from './pages/CollegePreview';
-import AdminNotifications from './pages/AdminNotifications';
+const CollegePreview = lazy(() => import('./pages/CollegePreview')); 
+const AdminNotifications = lazy(() => import('./pages/AdminNotifications')); 
 
 // Helper component to auto-scroll to top when page changes
 function ScrollToTop() {
@@ -37,19 +39,23 @@ export default function App() {
     <NotificationProvider>
       <Router>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased font-sans">
+        <MotionDesign />
+        <DialogAccessibility />
+        <div className="min-h-screen flex flex-col bg-[#F5F8FA] text-[#12161A] antialiased font-sans">
           
+          <a className="skip-link" href="#main-content">Skip to content</a>
           {/* Institutional Global Navigation */}
-          <Header onOpenAdmissionModal={() => handleOpenModal('nursing')} />
+          <Header onOpenAdmissionModal={handleOpenModal} />
 
           {/* Page Content Body */}
-          <main className="flex-1">
+          <main id="main-content" className="site-main flex-1">
+            <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
             <Routes>
               <Route 
                 path="/" 
                 element={
                   <Home 
-                    onOpenAdmissionModal={() => handleOpenModal('nursing')} 
+                    onOpenAdmissionModal={handleOpenModal} 
                     onSelectCollegeForModal={handleOpenModal}
                   />
                 } 
@@ -58,7 +64,7 @@ export default function App() {
                 path="/colleges/:id" 
                 element={
                   <CollegePreview 
-                    onOpenAdmissionModal={() => handleOpenModal('nursing')} 
+                    onOpenAdmissionModal={handleOpenModal} 
                     onSelectCollegeForModal={handleOpenModal}
                   />
                 } 
@@ -67,7 +73,7 @@ export default function App() {
                 path="/colleges/:id/:subpage" 
                 element={
                   <CollegePreview 
-                    onOpenAdmissionModal={() => handleOpenModal('nursing')} 
+                    onOpenAdmissionModal={handleOpenModal} 
                     onSelectCollegeForModal={handleOpenModal}
                   />
                 } 
@@ -77,10 +83,11 @@ export default function App() {
                 element={<AdminNotifications />} 
               />
             </Routes>
+            </Suspense>
           </main>
 
           {/* Institutional Global Footer */}
-          <Footer onOpenAdmissionModal={() => handleOpenModal('nursing')} />
+          <Footer onOpenAdmissionModal={handleOpenModal} />
 
           {/* Interactive Global Admissions Enquiry Modal */}
           <AdmissionModal 

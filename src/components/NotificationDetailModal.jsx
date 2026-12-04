@@ -24,11 +24,11 @@ export default function NotificationDetailModal() {
     };
     if (selectedNotification) {
       window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
+
     }
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+
     };
   }, [selectedNotification, closeNotificationDetail]);
 
@@ -55,14 +55,14 @@ export default function NotificationDetailModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[60] overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
+      className="fixed inset-0 z-[60] overflow-y-auto bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-backdropIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="notification-modal-title"
       onClick={closeNotificationDetail}
     >
       <div
-        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#E6DECE] my-auto text-[#12161A]"
+        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-[0_32px_70px_-16px_rgba(12,22,26,0.4)] overflow-hidden border border-[#DCE5EB] my-auto text-[#12161A] animate-modalIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Banner Accent */}
@@ -72,7 +72,7 @@ export default function NotificationDetailModal() {
               ? 'bg-gradient-to-r from-rose-50 via-white to-white'
               : selectedNotification.priority === 'important'
                 ? 'bg-gradient-to-r from-amber-50/70 via-white to-white'
-                : 'bg-gradient-to-r from-[#FAF7EF] via-white to-white'
+                : 'bg-gradient-to-r from-[#F5F8FA] via-white to-white'
           }`}
         >
           <div className="space-y-2 pr-6">
@@ -90,7 +90,7 @@ export default function NotificationDetailModal() {
               </span>
 
               {selectedNotification.priority === 'urgent' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-600 text-white animate-pulse">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-600 text-white">
                   <AlertCircle className="w-3 h-3" />
                   <span>Urgent Circular</span>
                 </span>
@@ -106,7 +106,7 @@ export default function NotificationDetailModal() {
 
             <h2
               id="notification-modal-title"
-              className="text-xl sm:text-2xl font-extrabold font-display text-[#12161A] leading-snug"
+              className="text-xl sm:text-2xl font-semibold font-serif text-[#11161C] leading-snug"
             >
               {selectedNotification.title}
             </h2>
@@ -124,7 +124,7 @@ export default function NotificationDetailModal() {
         {/* Scrollable Content Body */}
         <div className="px-6 sm:px-8 py-6 max-h-[70vh] overflow-y-auto space-y-5">
           {/* Date & Authority Metadata Bar */}
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 bg-[#FAF7EF] px-4 py-3 rounded-2xl border border-[#E6DECE]">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 bg-[#F5F8FA] px-4 py-3 rounded-2xl border border-[#DCE5EB]">
             <div className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-emerald-700 shrink-0" />
               <span>

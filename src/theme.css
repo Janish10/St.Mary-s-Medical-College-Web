@@ -1,0 +1,283 @@
+/* Shared institutional system: campus, all colleges, dedicated pages and dialogs. */
+:root {
+  --navy: #102b46;
+  --navy-deep: #0b2035;
+  --teal: #087e83;
+  --teal-dark: #06666a;
+  --teal-soft: #eaf5f4;
+  --paper: #f5f8fa;
+  --surface: #fff;
+  --ink: #172f43;
+  --muted: #526474;
+  --line: #dce5eb;
+  --radius: 10px;
+  --section-space: clamp(40px, 5vw, 64px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-cinematic: var(--ease);
+  --ease-editorial: var(--ease);
+  --ease-out-expo: var(--ease);
+}
+html { scroll-padding-top: 150px; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #c8e8e7; color: var(--navy); }
+h1, h2, h3, .font-serif { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -.025em; }
+h4, h5, h6 { font-family: 'Inter', system-ui, sans-serif; }
+p { text-wrap: pretty; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+section[id], footer[id] { scroll-margin-top: 150px; }
+.skip-link { position: fixed; top: -100px; left: 16px; background: white; color: var(--navy); padding: 14px 24px; z-index: 110; border: 2px solid var(--teal); }
+.skip-link:focus { top: 12px; }
+.reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--teal); z-index: 100; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.site-main { background: var(--paper); }
+.site-main p.text-sm { font-size: 1rem; }
+.site-main .text-xs { font-size: .875rem; }
+.site-main :is(.rounded-2xl, .rounded-3xl) { border-radius: var(--radius); }
+.site-main :is(h2, h3) { line-height: 1.17; }
+.site-main :is(.bg-architectural-grid, .bg-dark-grid) { background-image: none; }
+.action-primary, .action-secondary, .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 20px; border: 1px solid transparent; border-radius: 5px; font-size: 14px; font-weight: 600; line-height: 1.5; transition: background .2s, color .2s, border-color .2s; box-shadow: none; text-align: center; }
+.action-primary, .btn-primary { background: var(--teal); color: white; }
+.action-primary:hover, .btn-primary:hover { background: var(--teal-dark); transform: none; box-shadow: none; }
+.action-secondary { background: white; border-color: var(--line); color: var(--navy); }
+.action-secondary:hover { border-color: var(--teal); color: var(--teal-dark); }
+.btn-primary svg.lucide-arrow-right, .btn-primary svg.lucide-arrow-up { display: none; }
+.eyebrow { color: var(--teal-dark); font: 600 12px/1.5 'Inter', sans-serif; letter-spacing: .11em; text-transform: uppercase; }
+.section-heading { margin-bottom: 24px; }
+.section-heading h2 { font-size: clamp(30px, 3.3vw, 44px); margin-top: 8px; color: var(--navy); }
+
+/* Compact navigation with a keyboard-accessible college disclosure. */
+.institution-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: white; border-bottom: 1px solid var(--line); }
+.institution-nav { max-width: 1440px; margin: auto; min-height: 82px; padding: 12px 3vw; display: flex; gap: 24px; align-items: center; justify-content: space-between; }
+.institution-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; color: var(--navy); }
+.institution-brand img { width: 48px; height: 48px; object-fit: contain; border-radius: 50%; }
+.institution-brand > span { display: grid; gap: 2px; }
+.institution-brand strong { font: 500 28px/1 'Newsreader', Georgia, serif; letter-spacing: -.02em; }
+.institution-brand > span > span { font-size: 11px; line-height: 1.4; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.institution-links { display: flex; align-items: center; gap: 20px; }
+.institution-links a { font-size: 14px; font-weight: 500; padding: 12px 0; color: #425667; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.institution-links a:hover, .institution-links a[aria-current] { color: var(--teal-dark); border-bottom-color: var(--teal); }
+.institution-actions { display: flex; align-items: center; gap: 14px; }
+.college-switch { position: relative; }
+.college-switch-trigger { display: flex; gap: 8px; align-items: center; padding: 10px 0; min-height: 44px; font-size: 14px; color: var(--navy); }
+.college-switch-trigger svg { transition: transform .2s; }
+.college-switch-trigger[aria-expanded=true] svg { transform: rotate(180deg); }
+.college-switch-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 320px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 14px 36px #102b461c; background: white; animation: fadeIn .2s ease both; }
+.college-switch-panel p, .mobile-colleges p { padding: 4px 10px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+.college-switch-panel a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px; border-radius: 4px; font-size: 14px; color: var(--ink); }
+.college-switch-panel a:hover, .college-switch-panel a[aria-current] { background: var(--teal-soft); color: var(--teal-dark); }
+.college-switch-panel small { font-size: 11px; }
+.institution-menu-toggle { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; color: var(--navy); }
+.institution-header-spacer { height: 82px; flex-shrink: 0; }
+.institution-header-spacer.with-notices { height: 130px; }
+.institution-mobile-nav { display: none; }
+.notice-strip { min-height: 48px; display: flex; align-items: center; gap: 18px; padding: 0 3vw; background: var(--navy); color: white; font-size: 13px; }
+.notice-strip-label { font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.notice-strip-current { flex: 1; min-width: 0; }
+.notice-strip-story { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.notice-strip-institution { font-size: 12px; white-space: nowrap; color: #b8d8dc; }
+.notice-strip-urgent { font-size: 11px; color: #ffd3cc; text-transform: uppercase; font-weight: 600; }
+.notice-strip-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notice-strip-read { text-decoration: underline; text-underline-offset: 3px; }
+.notice-strip-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.notice-strip-controls button { display: grid; place-items: center; min-height: 44px; width: 32px; }
+.notice-strip-controls button:hover { background: #ffffff15; }
+.notice-strip-controls span { font-size: 12px; }
+
+/* One hero and one programme system for every constituent college. */
+.institute-page { background: var(--paper); padding-bottom: var(--section-space); }
+.institute-introduction { display: grid; grid-template-columns: 1.05fr 1fr; max-width: 1440px; margin: auto; padding: 36px 4vw; gap: 40px; align-items: stretch; }
+.institute-title-block { align-self: center; padding: 12px 0; }
+.institute-approval { font-size: 12px; color: var(--teal-dark); line-height: 1.7; max-width: 560px; font-weight: 600; }
+.institute-title-block h1 { color: var(--navy); font-size: clamp(42px, 4.5vw, 66px); line-height: 1.04; margin: 20px 0; text-wrap: balance; }
+.institute-tagline { font-size: 19px; line-height: 1.5; color: var(--navy); max-width: 580px; }
+.institute-description { font-size: 16px; line-height: 1.75; color: var(--muted); margin-top: 18px; max-width: 600px; }
+.institute-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.institute-cover { position: relative; min-height: 450px; background: #e4ebef; border-radius: 10px; overflow: hidden; margin: 0; }
+.institute-cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+.institute-cover img.is-active { opacity: 1; }
+.institute-photo-controls { position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; background: var(--navy); color: white; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+.institute-photo-controls button { width: 40px; height: 44px; display: grid; place-items: center; }
+.institute-page > section:not(#about) { max-width: 1440px; margin: auto; padding: var(--section-space) 4vw 0; }
+.institute-page #academics > div:first-child { margin-bottom: 24px; padding-bottom: 24px; }
+.institute-page :is(#academics h2, #infrastructure h3, #gallery h3, #notices h3) { color: var(--navy); font-size: clamp(30px, 3vw, 42px); }
+.program-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.program-entry { padding: 28px; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: var(--radius); background: white; display: flex; flex-direction: column; gap: 22px; }
+.program-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+.program-overview h3 { margin: 16px 0 12px; font-size: 29px; color: var(--navy); }
+.program-overview p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.program-overview strong { color: var(--ink); font-weight: 600; }
+.program-detail { margin-top: auto; }
+.program-detail h4 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.program-detail ul { display: grid; gap: 9px; }
+.program-detail li { font-size: 15px; color: var(--muted); padding-left: 16px; position: relative; line-height: 1.5; }
+.program-detail li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); position: absolute; left: 0; top: 9px; }
+.institute-text-link { font-size: 14px; font-weight: 600; color: var(--teal-dark); padding: 12px 0 5px; border-bottom: 1px solid #a7cdce; min-height: 44px; margin-top: 16px; transition: border-color .2s; }
+.institute-text-link:hover { border-color: var(--teal); }
+.department-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.department-card { padding: 24px; background: white; border: 1px solid var(--line); border-radius: var(--radius); }
+.department-card h3 { font-size: 24px; color: var(--navy); margin-bottom: 12px; }
+.department-card p { font-size: 15px; line-height: 1.7; color: var(--muted); }
+.institute-page #infrastructure > div { padding: 30px; border: 1px solid var(--line); background: white; box-shadow: none; }
+.institute-page #infrastructure .grid { gap: 20px; }
+.institute-page #infrastructure .grid > div { border: 0; box-shadow: none; }
+.institute-page #infrastructure h4 { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; }
+.institute-page #gallery [role=button] { width: 340px; box-shadow: none; border-color: var(--line); }
+.institute-page #gallery [role=button] h4 { font: 500 18px/1.4 'Inter', sans-serif; white-space: normal; }
+.institute-page #gallery > div:first-child { margin-bottom: 24px; }
+.institute-page #gallery button { min-width: 44px; min-height: 44px; }
+.institute-page #notices > div { box-shadow: none; border-color: var(--line); }
+.institute-page #notices article { background: white; border-color: var(--line); }
+.institute-page #notices article h4 { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600; }
+.institute-page #principal > div { display: grid; grid-template-columns: 280px 1fr; gap: 20px 36px; text-align: left; box-shadow: none; align-items: start; padding: 32px; }
+.institute-page #principal > div > div:first-child { grid-column: 1 / -1; max-width: none; margin: 0; }
+.institute-page #principal > div > div:nth-child(2) { margin: 0; }
+.institute-page #principal > div > div:nth-child(2) > div { width: 280px; height: 340px; box-shadow: none; }
+.institute-page #principal blockquote { padding: 20px; font-size: 20px; background: var(--paper); }
+
+/* Dedicated Nursing pages retain all content, filters, committees and forms. */
+.nursing-subpage > section:first-child { background: var(--navy); padding-top: 48px; padding-bottom: 48px; }
+.nursing-subpage > section:first-child .blur-3xl, .nursing-subpage > section:first-child .bg-dark-grid { display: none; }
+.nursing-subpage > section:first-child nav { font-size: 14px; gap: 8px; flex-wrap: wrap; color: #b9d5df; }
+.nursing-subpage > section:first-child h1 { font-size: clamp(36px, 4.3vw, 58px); line-height: 1.09; font-weight: 500; }
+.nursing-subpage > section:first-child p { font-size: 16px; max-width: 760px; color: #d4e0eb; line-height: 1.75; }
+.nursing-subpage > section:first-child .rounded-full:has(> span) { padding-left: 0; border: 0; background: transparent; color: #b4dfe0; }
+.nursing-subpage > section:first-child .rounded-full svg { display: none; }
+.nursing-subpage > section:not(:first-child) { padding-top: 36px; padding-bottom: 24px; }
+.nursing-subpage .bg-white { box-shadow: none; border-color: var(--line); }
+.nursing-subpage h2 { font-size: clamp(28px, 3vw, 40px); }
+.nursing-subpage h3 { font-size: 25px; }
+.nursing-subpage .text-justify { text-align: left; }
+.nursing-subpage table { font-size: 14px; }
+.nursing-subpage input, .nursing-subpage select, .nursing-subpage textarea { min-height: 44px; }
+
+/* Campus homepage. */
+.home-page { background: var(--paper); }
+.campus-hero { display: grid; grid-template-columns: .95fr 1.05fr; background: var(--navy); color: white; }
+.campus-hero-copy { padding: 40px 4vw 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.hero-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #b4dfe0; }
+.campus-hero-story { padding: 28px 0; }
+.campus-hero-story h1 { font-size: clamp(42px, 4.4vw, 66px); line-height: 1.05; font-weight: 500; }
+.campus-hero-story p { font-size: 16px; line-height: 1.75; color: #d4e0eb; margin-top: 20px; max-width: 520px; }
+.campus-cta { display: inline-flex; align-items: center; min-height: 46px; padding: 12px 24px; border-radius: 5px; margin-top: 24px; background: var(--teal); color: white; font-size: 14px; font-weight: 600; transition: background .2s; }
+.campus-cta:hover { background: var(--teal-dark); }
+.campus-hero-controls { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #ffffff25; padding-top: 18px; gap: 18px; }
+.campus-slide-tracks { display: flex; gap: 8px; flex: 1; max-width: 160px; }
+.campus-slide-tracks button { flex: 1; min-height: 44px; position: relative; }
+.campus-slide-tracks button::before { content: ''; position: absolute; left: 0; right: 0; top: 21px; height: 2px; background: #ffffff40; }
+.campus-slide-tracks button span { position: relative; display: block; height: 2px; }
+.campus-slide-tracks .active { background: #83cdcd; }
+.campus-slide-buttons { display: flex; gap: 8px; }
+.campus-slide-buttons button { display: grid; place-items: center; height: 44px; width: 44px; border: 1px solid #ffffff35; border-radius: 50%; }
+.campus-slide-buttons button:hover { background: #ffffff15; }
+.campus-hero-media { position: relative; min-height: 540px; overflow: hidden; }
+.campus-hero-frame { position: absolute; inset: 0; opacity: 0; transition: opacity .65s ease; }
+.campus-hero-frame.is-active { opacity: 1; }
+.campus-hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+.campus-image-caption { position: absolute; bottom: 20px; left: 20px; right: 20px; padding: 12px 16px; background: #102b46eb; color: white; font-size: 13px; }
+.home-page > section:not(.campus-hero) { padding-top: var(--section-space); padding-bottom: var(--section-space); background-image: none; }
+.home-page section h2 { font-size: clamp(30px, 3.3vw, 44px); font-weight: 500; }
+.home-page #colleges { background: white; }
+.college-showcase-card { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: none; background: white; transition: border-color .2s, box-shadow .2s; }
+.college-showcase-card:hover { transform: none; border-color: #99bbbf; box-shadow: 0 8px 22px #102b460c; }
+.college-showcase-card > div:first-child > div:first-child { background: var(--teal); height: 3px; }
+.college-showcase-card h3 { font-size: 27px; font-weight: 500; }
+.college-showcase-card p { font-size: 16px; }
+.leadership-section { background: var(--paper); }
+.leadership-section figure { box-shadow: none; }
+#news-notices { background: white; }
+#news-notices .animate-ping { display: none; }
+#video-tour { background: var(--navy); }
+#accreditations { background: var(--paper); }
+#accreditations .reveal-scale { box-shadow: none; }
+.campus-overview { max-width: 1440px; margin: auto; padding-left: 4vw; padding-right: 4vw; }
+.campus-overview > p { max-width: 820px; font-size: 20px; line-height: 1.65; color: var(--muted); }
+.campus-facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border-top: 1px solid var(--line); padding-top: 24px; gap: 20px; }
+.campus-facts strong { display: block; font: 500 32px/1.2 'Newsreader', Georgia, serif; color: var(--navy); }
+.campus-facts span { font-size: 14px; color: var(--muted); }
+
+footer { background: var(--navy-deep) !important; padding-top: 48px !important; }
+footer .bg-dark-grid { display: none; }
+footer .text-emerald-400 { color: #8bd2d1; }
+footer .font-serif { font-weight: 500; }
+footer a:hover { color: #b2e5e3; }
+footer .lucide-arrow-right { display: none; }
+[role=dialog] { z-index: 80; }
+[role=dialog] input, [role=dialog] select { min-height: 44px; }
+[role=dialog] .rounded-3xl { border-radius: 12px; }
+[role=dialog] :is(input,select,textarea) { font-size: 16px; }
+
+/* Restrained motion only; never move the layout under a pointer. */
+.scroll-reveal, .reveal-scale { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.scroll-reveal.visible, .reveal-scale.visible { opacity: 1; transform: none; }
+.hero-stagger-1, .hero-stagger-2, .hero-stagger-3 { animation: fadeIn .55s var(--ease) both; }
+.hero-stagger-2 { animation-delay: .06s; }
+.hero-stagger-3 { animation-delay: .12s; }
+.hero-slide-zoom, .animate-drone-pan, .play-ring-pulse { animation: none; }
+.animate-vertical-scroll-slow:focus-within { animation-play-state: paused; }
+@media (hover:hover) {
+  .program-entry:hover { border-color: #9ebec3; }
+  .department-card:hover { border-color: #9ebec3; }
+}
+@media (max-width: 1250px) {
+  .institution-links { display: none; }
+  .institution-menu-toggle { display: flex; }
+  .institution-mobile-nav { display: grid; max-height: calc(100svh - 130px); overflow-y: auto; padding: 16px 4vw 24px; border-top: 1px solid var(--line); box-shadow: 0 12px 18px #102b4610; }
+  .institution-mobile-nav > a, .mobile-colleges a { padding: 12px 8px; min-height: 44px; color: var(--ink); font-size: 15px; }
+  .institution-mobile-nav a[aria-current] { color: var(--teal-dark); background: var(--teal-soft); }
+  .mobile-colleges { display: grid; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+  .notice-strip-label { display: none; }
+}
+@media (max-width: 900px) {
+  .institute-introduction { gap: 24px; }
+  .institute-title-block h1 { font-size: 44px; }
+  .institute-hero-actions { align-items: stretch; flex-direction: column; }
+  .institute-cover { min-height: 420px; }
+  .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .program-entry { padding: 22px; }
+  .institute-page #principal > div { grid-template-columns: 220px 1fr; padding: 24px; gap: 24px; }
+  .institute-page #principal > div > div:nth-child(2) > div { width: 220px; height: 300px; }
+}
+@media (max-width: 680px) {
+  .institution-nav { min-height: 76px; padding: 10px 16px; gap: 10px; }
+  .institution-brand { gap: 9px; }
+  .institution-brand img { width: 38px; height: 38px; }
+  .institution-brand strong { font-size: 25px; }
+  .institution-brand > span > span { font-size: 10px; letter-spacing: .03em; max-width: 150px; }
+  .institution-actions { gap: 4px; }
+  .college-switch { display: none; }
+  .header-apply { padding: 10px 12px; font-size: 13px; }
+  .institution-header-spacer { height: 76px; }
+  .institution-header-spacer.with-notices { height: 124px; }
+  .notice-strip { gap: 8px; padding: 0 12px; }
+  .notice-strip-institution, .notice-strip-read { display: none; }
+  .notice-strip-story { gap: 8px; font-size: 12px; }
+  .notice-strip-controls button { width: 28px; }
+  .institute-introduction { grid-template-columns: 1fr; padding: 24px 20px; }
+  .institute-title-block { padding: 0; }
+  .institute-title-block h1 { font-size: 42px; }
+  .institute-tagline { font-size: 18px; }
+  .institute-cover { min-height: 300px; }
+  .institute-hero-actions { flex-direction: row; }
+  .institute-hero-actions .action-primary { width: 100%; }
+  .institute-page > section:not(#about) { padding-left: 20px; padding-right: 20px; }
+  .program-directory, .department-grid { grid-template-columns: 1fr; gap: 16px; }
+  .program-overview h3 { font-size: 28px; }
+  .institute-page #infrastructure > div, .institute-page #notices > div { padding: 22px; }
+  .institute-page #gallery [role=button] { width: 82vw; }
+  .institute-page #principal > div { grid-template-columns: 1fr; }
+  .institute-page #principal > div > div:first-child { grid-column: auto; }
+  .institute-page #principal > div > div:nth-child(2) > div { width: 100%; max-width: 340px; height: 360px; }
+  .campus-hero { grid-template-columns: 1fr; }
+  .campus-hero-copy { padding: 30px 20px 22px; }
+  .campus-hero-story h1 { font-size: 44px; }
+  .campus-hero-media { min-height: 320px; }
+  .campus-facts { grid-template-columns: repeat(2, 1fr); }
+  .nursing-subpage > section:first-child { padding-top: 32px; padding-bottom: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .scroll-reveal, .reveal-scale { opacity: 1; transform: none; }
+}
+.route-loading { min-height: 55vh; display: grid; place-items: center; color: var(--muted); }
